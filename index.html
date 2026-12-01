@@ -22,6 +22,7 @@
     --line:#2e2e2e;
     --link:#8ab4f8;
     --store-pink:#f3a6c8;
+    --tp-green:#8ce0b3;
     --page:760px;
     --cover-image:none; /* Optional: url('https://i.gyazo.com/YOUR_ID.png') */
   }
@@ -690,15 +691,15 @@
     font-size:12px;
   }
   .teleport-link{
-    color:var(--muted);
+    color:var(--tp-green);
     text-decoration:none;
-    border-bottom:1px dashed rgba(255,255,255,.22);
+    border-bottom:1px dashed rgba(140,224,179,.45);
     padding-bottom:1px;
-    transition:color .16s ease, border-color .16s ease;
+    transition:opacity .16s ease, border-color .16s ease;
   }
   .teleport-link:hover{
-    color:#ffffff;
-    border-bottom-color:#ffffff;
+    opacity:.88;
+    border-bottom-color:var(--tp-green);
   }
 
   /* Image & Video Showcase Cards */
