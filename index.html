@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#191919">
+<title>Shok - Berry Look Book | SHOK</title>
+<meta name="description" content="Shok - Berry Look Book — SHOK (Second Life).">
+<style>
+  :root{
+    --bg:#191919;
+    --surface:#202020;
+    --surface-hover:#262626;
+    --text:#ebebeb;
+    --muted:#9b9a97;
+    --line:#2e2e2e;
+    --link:#8ab4f8;
+    --page:760px;
+    --cover-image:none; /* Optional: url('https://i.gyazo.com/YOUR_ID.png') */
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font:16px/1.68 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(138,180,248,.35);text-underline-offset:3px}
+  a:hover{text-decoration-color:currentColor}
+
+  /* Custom Pointer + Heart Tip Cursor & Glitter Canvas (Desktop / Fine Pointer) */
+  @media (pointer:fine){
+    html, body, a, button, input, iframe, [role="button"], .media-zoom, .lightbox, .audio-track{
+      cursor:none !important;
+    }
+  }
+  .glitter-canvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:9998;
+  }
+  .heart-cursor{
+    position:fixed;
+    top:0;
+    left:0;
+    width:28px;
+    height:28px;
+    pointer-events:none;
+    z-index:9999;
+    opacity:0;
+    transform:translate3d(-100px,-100px,0);
+    transition:opacity .2s ease;
+    will-change:transform;
+  }
+  .heart-cursor.visible{
+    opacity:1;
+  }
+  .heart-cursor-inner{
+    width:100%;
+    height:100%;
+    transform-origin:6px 6px;
+    transition:transform .16s cubic-bezier(.22,1,.36,1);
+    filter:drop-shadow(0 1px 3px rgba(0,0,0,.65)) drop-shadow(0 0 6px rgba(255,255,255,.28));
+  }
+  .heart-cursor.is-down .heart-cursor-inner{
+    transform:scale(0.91);
+  }
+  .cursor-tip-heart{
+    transform-origin:5.6px 5.4px;
+    transition:transform .18s cubic-bezier(.22,1,.36,1);
+  }
+  .heart-cursor.is-hover .cursor-tip-heart{
+    transform:scale(1.26);
+  }
+  .heart-cursor svg{
+    width:28px;
+    height:28px;
+    display:block;
+    overflow:visible;
+  }
+  @media (pointer:coarse){
+    .glitter-canvas,
+    .heart-cursor{
+      display:none !important;
+    }
+  }
+
+  /* Top Header */
+  .topbar{
+    height:48px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    position:sticky;
+    top:0;
+    background:rgba(25,25,25,.92);
+    backdrop-filter:blur(12px);
+    z-index:20;
+  }
+  .top-inner{
+    width:min(1200px,calc(100% - 40px));
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:13px;
+  }
+  .brand{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:.12em;color:#f2f2f2}
+  .brand-mark{
+    width:22px;height:22px;
+    border:1.5px solid #e5e5e5;
+    display:grid;place-items:center;
+    font-size:12px;font-weight:900;letter-spacing:-.08em;
+  }
+  .crumb{color:var(--muted);font-weight:450;letter-spacing:0}
+  .top-right{color:var(--muted);font-size:12px}
+
+  /* Cover */
+  .cover{
+    height:245px;
+    max-width:1440px;
+    margin:0 auto;
+    background-color:#262423;
+    background-image:
+      var(--cover-image),
+      radial-gradient(ellipse at 25% 45%, rgba(168,126,92,.34) 0%, transparent 55%),
+      radial-gradient(ellipse at 78% 35%, rgba(114,124,138,.36) 0%, transparent 52%),
+      linear-gradient(125deg, #1b1a19 0%, #3a3532 48%, #25272b 100%);
+    background-size:cover;
+    background-position:center;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .cover:before{
+    content:"SHOK";
+    position:absolute;
+    right:6%;
+    bottom:-52px;
+    color:rgba(255,255,255,.06);
+    font-size:clamp(110px,19vw,240px);
+    font-weight:950;
+    letter-spacing:-.1em;
+    line-height:1;
+    pointer-events:none;
+  }
+  .cover:after{
+    content:"";
+    position:absolute;
+    inset:20px;
+    border:1px solid rgba(255,255,255,.08);
+    pointer-events:none;
+  }
+  .cover-caption{
+    position:absolute;
+    right:max(24px,calc((100% - var(--page))/2));
+    bottom:16px;
+    color:rgba(255,255,255,.45);
+    font-size:10px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    z-index:1;
+  }
+
+  /* Main Container */
+  main{
+    width:100%;
+    max-width:var(--page);
+    padding:0 22px 100px;
+    margin:0 auto;
+  }
+
+  /* Overlapping Brand Logo */
+  .avatar-frame{
+    width:124px;
+    height:124px;
+    border-radius:6px;
+    background:#141414;
+    border:3px solid var(--bg);
+    outline:1px solid var(--line);
+    margin-top:-62px;
+    position:relative;
+    z-index:5;
+    overflow:hidden;
+    box-shadow:0 8px 24px rgba(0,0,0,.45);
+    display:grid;
+    place-items:center;
+  }
+  .avatar-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+  }
+
+  /* Centered Header Info */
+  .profile-head{
+    width:100%;
+    padding-top:0;
+    text-align:center;
+    margin:0 auto 30px;
+  }
+
+  /* Frameless Minimalist Top Audio Bar (No box / border / background) */
+  .audio-bar{
+    width:min(330px,100%);
+    margin:18px auto 12px;
+    padding:0;
+    background:transparent;
+    border:none;
+    box-shadow:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:11px;
+    position:relative;
+    user-select:none;
+  }
+  .audio-ctrl{
+    background:transparent;
+    border:none;
+    padding:3px;
+    margin:0;
+    color:#ffffff;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    opacity:.92;
+    transition:opacity .15s ease,transform .15s ease;
+  }
+  .audio-ctrl:hover{
+    opacity:1;
+    transform:scale(1.06);
+  }
+  .audio-ctrl svg{
+    width:14px;
+    height:14px;
+    fill:currentColor;
+    display:block;
+  }
+  .audio-time{
+    font-size:11.5px;
+    font-weight:450;
+    letter-spacing:.01em;
+    color:#f0f0f0;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .audio-track{
+    flex:1;
+    height:3px;
+    background:rgba(255,255,255,.22);
+    border-radius:999px;
+    position:relative;
+    min-width:80px;
+  }
+  /* Expanded invisible click target for effortless scrubbing */
+  .audio-track::before{
+    content:"";
+    position:absolute;
+    inset:-9px 0;
+  }
+  .audio-fill{
+    height:100%;
+    width:0%;
+    background:#ffffff;
+    border-radius:999px;
+    position:relative;
+    transition:width .18s linear;
+  }
+  .audio-track:hover .audio-fill::after{
+    content:"";
+    position:absolute;
+    right:-4px;
+    top:50%;
+    transform:translateY(-50%);
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#ffffff;
+  }
+  .audio-vol-pop{
+    position:absolute;
+    right:0;
+    top:calc(100% + 6px);
+    display:none;
+    align-items:center;
+    gap:8px;
+    padding:4px 0;
+    background:transparent;
+  }
+  .audio-vol-pop.open{
+    display:flex;
+  }
+  .audio-vol-pop input[type="range"]{
+    -webkit-appearance:none;
+    appearance:none;
+    width:78px;
+    height:3px;
+    background:rgba(255,255,255,.25);
+    border-radius:999px;
+    outline:none;
+  }
+  .audio-vol-pop input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#ffffff;
+  }
+  .audio-vol-pop input[type="range"]::-moz-range-thumb{
+    width:9px;
+    height:9px;
+    border:none;
+    border-radius:50%;
+    background:#ffffff;
+  }
+  .yt-bg-frame{
+    position:fixed;
+    width:1px;
+    height:1px;
+    left:-9999px;
+    bottom:0;
+    opacity:0;
+    pointer-events:none;
+  }
+
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:6px 0 8px;
+    text-align:center;
+  }
+  h1{
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-size:clamp(28px,4.5vw,42px);
+    line-height:1.18;
+    letter-spacing:-.015em;
+    font-weight:700;
+    margin:0 auto 12px;
+    color:#ffffff;
+    text-align:center;
+  }
+  .title-star{
+    font-size:.82em;
+    opacity:.9;
+    margin:0 6px;
+  }
+  .subtitle{
+    font-size:clamp(13px,1.8vw,14.5px);
+    color:var(--muted);
+    margin:0 auto;
+    max-width:100%;
+    white-space:nowrap;
+    text-align:center;
+  }
+
+  .rule{border:0;border-top:1px solid var(--line);margin:34px auto;width:100%}
+  .block{
+    width:100%;
+    margin:36px auto;
+    text-align:center;
+  }
+  h2{
+    font-size:22px;
+    line-height:1.3;
+    letter-spacing:-.02em;
+    margin:38px 0 12px;
+    font-weight:650;
+    color:#f5f5f5;
+    text-align:center;
+  }
+  p{
+    margin:9px auto 14px;
+    max-width:640px;
+    text-align:center;
+  }
+  .muted{color:var(--muted)}
+
+  /* Outfit / Stylecard Feature Block */
+  .outfit-card{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:24px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:18px;
+    margin:24px auto 34px;
+    text-align:center;
+  }
+  .outfit-photo{
+    width:100%;
+    aspect-ratio:4/5;
+    background:#151515;
+    border:1px dashed #383838;
+    border-radius:5px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:var(--muted);
+    position:relative;
+  }
+  .outfit-photo.has-img{
+    border-style:solid;
+    border-color:var(--line);
+    cursor:zoom-in;
+  }
+  .outfit-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .outfit-photo-placeholder{
+    padding:18px;
+    text-align:center;
+  }
+  .outfit-photo-placeholder strong{
+    display:block;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#cfcfcf;
+  }
+  .outfit-photo-placeholder small{
+    display:block;
+    font-size:11px;
+    margin-top:5px;
+    color:var(--muted);
+  }
+  .outfit-details{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    padding:12px 10px;
+    text-align:center;
+  }
+  .outfit-item{
+    width:100%;
+    padding:10px 14px;
+    background:#191919;
+    border:1px solid var(--line);
+    border-radius:5px;
+    font-size:14px;
+    color:#e4e4e4;
+  }
+  .outfit-item span.label{
+    color:var(--muted);
+    font-weight:600;
+    margin-right:6px;
+  }
+  .outfit-item a{
+    word-break:break-all;
+  }
+
+  /* Image & Video Showcase Cards */
+  .media-card{
+    width:100%;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#181818;
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 12px 32px rgba(0,0,0,.35);
+    transition:border-color .18s ease,transform .18s ease;
+  }
+  .media-zoom{cursor:zoom-in}
+  .media-zoom:hover{border-color:#4d4d4d}
+  .media-card img{
+    width:100%;
+    height:auto;
+    max-height:820px;
+    object-fit:contain;
+    background:#181818;
+    display:block;
+    margin:0 auto;
+  }
+  /* Optical centering compensation for uneven screenshot padding */
+  .media-card img.optical-center{
+    transform:translateX(5px);
+  }
+  .zoom-badge{
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    background:rgba(15,15,15,.78);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.12);
+    color:#dcdcdc;
+    font-size:11px;
+    padding:4px 9px;
+    border-radius:4px;
+    pointer-events:none;
+    opacity:.85;
+  }
+
+  /* Minimalist Photo Captions & Capture Specs */
+  .caption{
+    width:100%;
+    font-size:12px;
+    color:var(--muted);
+    margin:12px auto 30px;
+    text-align:center;
+    line-height:1.65;
+  }
+  .caption-title{
+    display:block;
+    color:#b5b4b0;
+  }
+  .caption-meta{
+    display:block;
+    font-size:11.5px;
+    letter-spacing:.03em;
+    color:#7d7c79;
+    margin-top:2px;
+  }
+
+  /* Responsive 16:9 YouTube Embed */
+  .video-embed{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:#111;
+  }
+  .video-embed iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+  }
+  .local-video-tip{
+    margin-top:10px;
+    font-size:12px;
+    color:var(--muted);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:10px 14px;
+  }
+
+  /* Clean & Modern Social Links */
+  .social-wrap{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin:20px auto 0;
+  }
+  .social-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    padding:12px 22px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:999px;
+    text-decoration:none;
+    color:var(--text);
+    transition:background .2s ease,border-color .2s ease,transform .2s ease;
+  }
+  .social-pill:hover{
+    background:var(--surface-hover);
+    border-color:#525252;
+    transform:translateY(-2px);
+  }
+  .social-badge{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#141414;
+    border:1px solid #333;
+    display:grid;
+    place-items:center;
+    font-size:13px;
+    font-weight:700;
+    color:#f5f5f5;
+  }
+  .social-info{
+    text-align:left;
+    line-height:1.25;
+  }
+  .social-info strong{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    color:#f5f5f5;
+  }
+  .social-info span{
+    display:block;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .social-arrow{
+    font-size:14px;
+    color:var(--muted);
+    margin-left:4px;
+    transition:transform .2s ease,color .2s ease;
+  }
+  .social-pill:hover .social-arrow{
+    color:#fff;
+    transform:translate(2px,-2px);
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:24px 0;
+    color:var(--muted);
+    font-size:12px;
+    text-align:center;
+  }
+  footer .foot-inner{
+    width:100%;
+    max-width:var(--page);
+    padding:0 22px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    text-align:center;
+  }
+
+  /* Notion-style minimal side scroll indicator */
+  .notion-rail{
+    position:fixed;
+    right:22px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    z-index:15;
+  }
+  .notion-rail a{
+    width:14px;
+    height:2px;
+    background:#3d3d3d;
+    border-radius:2px;
+    display:block;
+    transition:width .18s ease,background .18s ease;
+  }
+  .notion-rail a:hover,
+  .notion-rail a.active{
+    width:22px;
+    background:#d4d4d4;
+  }
+
+  /* Lightbox for inspecting photos */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(10,10,10,.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    z-index:50;
+    cursor:zoom-out;
+  }
+  .lightbox.open{display:flex}
+  .lightbox img{
+    max-width:min(1200px,95vw);
+    max-height:92vh;
+    border:1px solid #333;
+    border-radius:4px;
+  }
+
+  @media(max-width:980px){
+    .notion-rail{display:none}
+  }
+  @media(max-width:740px){
+    .subtitle{white-space:normal}
+    .media-card img.optical-center{transform:none}
+  }
+  @media(max-width:620px){
+    .cover{height:175px}
+    .top-inner{width:calc(100% - 26px)}
+    main{padding:0 17px 90px}
+    .avatar-frame{width:98px;height:98px;margin-top:-49px}
+    .outfit-card{grid-template-columns:1fr}
+    .top-right{display:none}
+    .cover-caption{right:18px}
+    .audio-bar{width:min(290px,100%);gap:9px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Mouse Pointer + Heart Tip & Delicate White Glitter Layer -->
+<canvas class="glitter-canvas" id="glitter-canvas" aria-hidden="true"></canvas>
+<div class="heart-cursor" id="heart-cursor" aria-hidden="true">
+  <div class="heart-cursor-inner">
+    <svg viewBox="0 0 28 28">
+      <!-- Sleek White Mouse Pointer Arrow -->
+      <path
+        fill="#ffffff"
+        stroke="rgba(0,0,0,0.32)"
+        stroke-width="1"
+        stroke-linejoin="round"
+        d="M7.2 7.2 L7.2 21.6 L11.0 18.1 L13.5 23.4 L15.6 22.4 L13.1 17.1 L18.0 17.1 Z"
+      />
+      <!-- Delicate Mini White Heart at the Pointer Tip -->
+      <g class="cursor-tip-heart">
+        <path
+          fill="#ffffff"
+          stroke="rgba(0,0,0,0.28)"
+          stroke-width="0.7"
+          transform="rotate(-14 5.6 5.4)"
+          d="M5.6 8.3 C5.45 8.3 5.3 8.24 5.2 8.15 C3.15 6.35 1.9 5.2 1.9 3.65 C1.9 2.48 2.82 1.6 3.98 1.6 C4.66 1.6 5.25 1.92 5.6 2.42 C5.95 1.92 6.54 1.6 7.22 1.6 C8.38 1.6 9.3 2.48 9.3 3.65 C9.3 5.2 8.05 6.35 6.0 8.15 C5.9 8.24 5.75 8.3 5.6 8.3 Z"
+        />
+      </g>
+    </svg>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand"><span class="brand-mark">S</span><span>SHOK</span><span class="crumb">/ Product pages</span></div>
+    <div class="top-right">SHOK · SECOND LIFE</div>
+  </div>
+</header>
+
+<div class="cover" role="img" aria-label="SHOK presentation cover">
+  <div class="cover-caption">SHOK — Shape design / Look Book</div>
+</div>
+
+<nav class="notion-rail" aria-label="Quick navigation">
+  <a href="#top" class="active" title="Top"></a>
+  <a href="#outfit-concepts" title="Style Concepts"></a>
+  <a href="#video" title="Video Showcase"></a>
+  <a href="#social-links" title="Social Links"></a>
+</nav>
+
+<main id="top">
+  <!-- Fixed Top Brand Logo -->
+  <div class="avatar-frame">
+    <img data-gyazo="https://gyazo.com/943ebf5d51370928bb3c7f6ef0ab7118" alt="SHOK Brand Logo">
+  </div>
+
+  <div class="profile-head">
+    <!-- Frameless Minimalist Audio Player -->
+    <div class="audio-bar" id="audio-bar" role="region" aria-label="Background music player">
+      <button class="audio-ctrl" id="audio-toggle" type="button" aria-label="Play or pause" title="Play / Pause">
+        <svg id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="icon-pause" viewBox="0 0 24 24" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </button>
+
+      <span class="audio-time" id="audio-time">0:00 / 3:33</span>
+
+      <div class="audio-track" id="audio-track" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+        <div class="audio-fill" id="audio-fill"></div>
+      </div>
+
+      <button class="audio-ctrl" id="mute-toggle" type="button" aria-label="Mute or unmute" title="Mute / Unmute">
+        <svg id="icon-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        <svg id="icon-muted" viewBox="0 0 24 24" hidden><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      </button>
+
+      <button class="audio-ctrl" id="more-toggle" type="button" aria-label="Volume options" title="Volume">
+        <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      </button>
+
+      <div class="audio-vol-pop" id="audio-vol-pop">
+        <input type="range" id="audio-vol-slider" min="0" max="100" value="65" aria-label="Volume">
+      </div>
+    </div>
+
+    <div class="eyebrow">SHOK / SHAPE &amp; LOOK BOOK</div>
+    <h1><span class="title-star">✦</span> Shok - Berry Look Book <span class="title-star">✦</span></h1>
+    <p class="subtitle">Below, you’ll find a few outfit options and style concepts you can explore to help refine your new look &lt;3</p>
+  </div>
+
+  <!-- Photo 1: Original Vendor Showcase -->
+  <div class="media-card media-zoom">
+    <img class="optical-center" data-gyazo="https://gyazo.com/59adcb87c5282c30dddd652395df13ba" alt="Shok - Berry Look Book Original Vendor">
+    <span class="zoom-badge">Click to enlarge</span>
+  </div>
+  <div class="caption">
+    <span class="caption-title">Shok - Berry Look Book — Original Vendor</span>
+  </div>
+
+  <!-- Photo 2: Secondary Gyazo Showcase -->
+  <div class="media-card media-zoom">
+    <img data-gyazo="https://gyazo.com/9d301d04e7698b3b4616fc8d3f26e3a7" alt="Shok - Berry Look Book In-World Preview">
+    <span class="zoom-badge">Click to enlarge</span>
+  </div>
+  <div class="caption">
+    <span class="caption-title">Shok - Berry Look Book — In-World Preview</span>
+    <span class="caption-meta">Captured in Aurora Viewer &middot; Unedited &middot; WindLight by @NAME</span>
+  </div>
+
+  <hr class="rule">
+
+  <!-- Photo Slot + Credits Side-by-Side (Ready to fill in later) -->
+  <div class="outfit-card" id="outfit-concepts">
+    <div class="outfit-photo media-zoom">
+      <!-- To add the photo later, uncomment the img tag below, paste your Gyazo URL inside data-gyazo="", and remove the placeholder div -->
+      <!-- <img data-gyazo="https://gyazo.com/YOUR_GYAZO_ID" alt="Outfit Concept Preview"> -->
+      <div class="outfit-photo-placeholder">
+        <strong>Outfit Photo Slot</strong>
+        <small>Gyazo image link to be added</small>
+      </div>
+    </div>
+
+    <div class="outfit-details">
+      <div class="outfit-item"><span class="label">Product Name:</span> HERE</div>
+      <div class="outfit-item"><span class="label">LM:</span> SLURL HERE</div>
+    </div>
+  </div>
+
+  <section id="video" class="block">
+    <h2>01. Video Showcase</h2>
+    <p class="muted">Watch the in-world motion and facial proportion showcase below.</p>
+    <div class="media-card">
+      <div class="video-embed">
+        <iframe
+          id="showcase-video"
+          data-youtube="https://youtu.be/l04fKTa6PFI"
+          title="Shok - Berry Look Book Video Showcase"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+    <div class="local-video-tip" id="local-video-tip" hidden>
+      Local preview detected (<code>file://</code>): YouTube blocks embeds opened directly from local folders (Error 153) until hosted online, or if the video is set to Private instead of Unlisted.
+      <a href="https://youtu.be/l04fKTa6PFI" target="_blank" rel="noopener">Open directly on YouTube ↗</a>
+    </div>
+    <div class="caption">
+      <span class="caption-title">Shok - Berry Look Book — In-World Video Demonstration / SHOK</span>
+    </div>
+  </section>
+
+  <section id="social-links" class="block">
+    <h2>02. Social Links</h2>
+    <p class="muted">Explore all official links, store updates, and releases in one place.</p>
+    <div class="social-wrap">
+      <a class="social-pill" href="https://linktr.ee/shop.mmc" target="_blank" rel="noopener">
+        <span class="social-badge">✳</span>
+        <span class="social-info">
+          <strong>Linktree</strong>
+          <span>@shop.mmc</span>
+        </span>
+        <span class="social-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>SHOK — Product documentation</span>
+    <span>Made for Second Life</span>
+  </div>
+</footer>
+
+<!-- Hidden YouTube Background Audio Engine -->
+<div class="yt-bg-frame" aria-hidden="true">
+  <div id="yt-bg-player"></div>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lightbox-img" src="" alt="Enlarged preview">
+</div>
+
+<script>
+  // Auto-resolve any https://gyazo.com/<id> link into direct i.gyazo.com image (.png/.jpg/.webp/.gif)
+  function applyGyazoSource(imgEl, gyazoUrl) {
+    const match = String(gyazoUrl || "").match(/(?:i\.)?gyazo\.com\/([a-f0-9]+)/i);
+    if (!match) {
+      if (gyazoUrl) imgEl.src = gyazoUrl;
+      return;
+    }
+    const id = match[1];
+    const exts = ["png", "jpg", "webp", "gif"];
+    let idx = 0;
+    imgEl.onerror = () => {
+      idx += 1;
+      if (idx < exts.length) {
+        imgEl.src = `https://i.gyazo.com/${id}.${exts[idx]}`;
+      }
+    };
+    imgEl.src = `https://i.gyazo.com/${id}.${exts[0]}`;
+  }
+
+  document.querySelectorAll("img[data-gyazo]").forEach(img => {
+    applyGyazoSource(img, img.getAttribute("data-gyazo"));
+  });
+
+  // Auto-convert any YouTube link (youtu.be or youtube.com) into an embeddable player
+  document.querySelectorAll("iframe[data-youtube]").forEach(frame => {
+    const raw = frame.getAttribute("data-youtube") || "";
+    const match = raw.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+    if (match) {
+      frame.src = `https://www.youtube.com/embed/${match[1]}?rel=0&enablejsapi=1`;
+    }
+  });
+
+  // Show helpful note if opened via local file:// protocol
+  if (window.location.protocol === "file:") {
+    const tip = document.getElementById("local-video-tip");
+    if (tip) tip.hidden = false;
+  }
+
+  // Frameless Minimalist Audio Controller (YouTube IFrame API)
+  const BG_VIDEO_ID = "yP7f9Of3E_I";
+  const DEFAULT_DURATION = 213; // 3:33 fallback before metadata loads
+  let bgPlayer = null;
+  let showcasePlayer = null;
+  let awaitingUnmuteClick = false;
+  let progressTimer = null;
+
+  const audioToggle = document.getElementById("audio-toggle");
+  const muteToggle = document.getElementById("mute-toggle");
+  const moreToggle = document.getElementById("more-toggle");
+  const volPop = document.getElementById("audio-vol-pop");
+  const volSlider = document.getElementById("audio-vol-slider");
+  const timeEl = document.getElementById("audio-time");
+  const trackEl = document.getElementById("audio-track");
+  const fillEl = document.getElementById("audio-fill");
+  const iconPlay = document.getElementById("icon-play");
+  const iconPause = document.getElementById("icon-pause");
+  const iconVol = document.getElementById("icon-vol");
+  const iconMuted = document.getElementById("icon-muted");
+
+  function formatTime(sec) {
+    const total = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  }
+
+  function updateProgressUI() {
+    if (!bgPlayer || typeof bgPlayer.getCurrentTime !== "function") return;
+    const current = bgPlayer.getCurrentTime() || 0;
+    const duration = bgPlayer.getDuration() || DEFAULT_DURATION;
+    const pct = duration > 0 ? Math.min(100, Math.max(0, (current / duration) * 100)) : 0;
+
+    timeEl.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
+    fillEl.style.width = `${pct}%`;
+    trackEl.setAttribute("aria-valuenow", String(Math.round(pct)));
+  }
+
+  function syncPlayerUI() {
+    if (!bgPlayer || typeof bgPlayer.getPlayerState !== "function") return;
+    const playing = bgPlayer.getPlayerState() === 1;
+    const muted = bgPlayer.isMuted();
+
+    iconPlay.hidden = playing;
+    iconPause.hidden = !playing;
+    iconVol.hidden = muted;
+    iconMuted.hidden = !muted;
+    updateProgressUI();
+  }
+
+  function unlockAudioOnFirstInteraction() {
+    if (!awaitingUnmuteClick || !bgPlayer) return;
+    awaitingUnmuteClick = false;
+    const targetVol = Number(volSlider.value) || 65;
+    bgPlayer.unMute();
+    bgPlayer.setVolume(targetVol);
+    bgPlayer.playVideo();
+    syncPlayerUI();
+  }
+
+  ["pointerdown", "keydown", "touchstart"].forEach(evt => {
+    document.addEventListener(evt, unlockAudioOnFirstInteraction, { once: true, passive: true });
+  });
+
+  window.onYouTubeIframeAPIReady = function () {
+    bgPlayer = new YT.Player("yt-bg-player", {
+      height: "1",
+      width: "1",
+      videoId: BG_VIDEO_ID,
+      playerVars: {
+        autoplay: 1,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        loop: 1,
+        playlist: BG_VIDEO_ID,
+        modestbranding: 1,
+        playsinline: 1
+      },
+      events: {
+        onReady: function (e) {
+          const targetVol = Number(volSlider.value) || 65;
+          e.target.setVolume(targetVol);
+          e.target.playVideo();
+          progressTimer = setInterval(updateProgressUI, 250);
+
+          setTimeout(() => {
+            if (e.target.getPlayerState() !== YT.PlayerState.PLAYING) {
+              awaitingUnmuteClick = true;
+              e.target.mute();
+              e.target.playVideo();
+            }
+            syncPlayerUI();
+          }, 400);
+        },
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.ENDED) {
+            e.target.seekTo(0, true);
+            e.target.playVideo();
+          }
+          syncPlayerUI();
+        }
+      }
+    });
+
+    // Pause background music automatically when user plays the showcase video
+    const showcaseEl = document.getElementById("showcase-video");
+    if (showcaseEl) {
+      showcasePlayer = new YT.Player("showcase-video", {
+        events: {
+          onStateChange: function (e) {
+            if (e.data === YT.PlayerState.PLAYING && bgPlayer && typeof bgPlayer.pauseVideo === "function") {
+              bgPlayer.pauseVideo();
+              syncPlayerUI();
+            }
+          }
+        }
+      });
+    }
+  };
+
+  audioToggle.addEventListener("click", e => {
+    e.stopPropagation();
+    if (!bgPlayer || typeof bgPlayer.getPlayerState !== "function") return;
+    if (bgPlayer.getPlayerState() === 1) {
+      bgPlayer.pauseVideo();
+    } else {
+      awaitingUnmuteClick = false;
+      const targetVol = Number(volSlider.value) || 65;
+      bgPlayer.unMute();
+      bgPlayer.setVolume(targetVol);
+      bgPlayer.playVideo();
+    }
+    setTimeout(syncPlayerUI, 80);
+  });
+
+  muteToggle.addEventListener("click", e => {
+    e.stopPropagation();
+    if (!bgPlayer || typeof bgPlayer.isMuted !== "function") return;
+    awaitingUnmuteClick = false;
+    if (bgPlayer.isMuted()) {
+      const targetVol = Number(volSlider.value) || 65;
+      bgPlayer.unMute();
+      bgPlayer.setVolume(targetVol);
+      if (bgPlayer.getPlayerState() !== 1) bgPlayer.playVideo();
+    } else {
+      bgPlayer.mute();
+    }
+    setTimeout(syncPlayerUI, 80);
+  });
+
+  trackEl.addEventListener("click", e => {
+    e.stopPropagation();
+    if (!bgPlayer || typeof bgPlayer.seekTo !== "function") return;
+    const rect = trackEl.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    const duration = bgPlayer.getDuration() || DEFAULT_DURATION;
+    bgPlayer.seekTo(ratio * duration, true);
+    updateProgressUI();
+  });
+
+  moreToggle.addEventListener("click", e => {
+    e.stopPropagation();
+    volPop.classList.toggle("open");
+  });
+
+  volSlider.addEventListener("input", e => {
+    e.stopPropagation();
+    if (!bgPlayer || typeof bgPlayer.setVolume !== "function") return;
+    const val = Number(volSlider.value);
+    awaitingUnmuteClick = false;
+    if (val === 0) {
+      bgPlayer.mute();
+    } else {
+      bgPlayer.unMute();
+      bgPlayer.setVolume(val);
+    }
+    syncPlayerUI();
+  });
+
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#audio-bar")) {
+      volPop.classList.remove("open");
+    }
+  });
+
+  const ytScript = document.createElement("script");
+  ytScript.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(ytScript);
+
+  // Lightbox for clicking on any Gyazo image
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  document.addEventListener("click", e => {
+    const card = e.target.closest(".media-zoom");
+    if (!card) return;
+    const img = card.querySelector("img");
+    if (!img || !img.src) return;
+    lightboxImg.src = img.src;
+    lightbox.classList.add("open");
+  });
+  lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") lightbox.classList.remove("open");
+  });
+
+  // Notion-style side scroll indicator
+  const railLinks = Array.from(document.querySelectorAll(".notion-rail a"));
+  const targets = railLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  window.addEventListener("scroll", () => {
+    const pos = window.scrollY + 220;
+    let current = 0;
+    targets.forEach((sec, idx) => {
+      if (sec.offsetTop <= pos) current = idx;
+    });
+    railLinks.forEach((a, idx) => a.classList.toggle("active", idx === current));
+  }, { passive: true });
+
+  // Delicate White Pointer + Heart Tip Cursor & Glitter Particles
+  (function initHeartGlitterCursor() {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    const canvas = document.getElementById("glitter-canvas");
+    const ctx = canvas.getContext("2d");
+    const heartEl = document.getElementById("heart-cursor");
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+
+    let mouseX = -100;
+    let mouseY = -100;
+    let lastSpawnX = null;
+    let lastSpawnY = null;
+    const particles = [];
+    const MAX_PARTICLES = 90;
+
+    function spawnGlitter(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        if (particles.length >= MAX_PARTICLES) particles.shift();
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.25 + Math.random() * 0.9;
+        particles.push({
+          x: x + (Math.random() - 0.5) * 6,
+          y: y + (Math.random() - 0.5) * 6,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed + 0.15,
+          size: 0.8 + Math.random() * 1.4,
+          isSparkle: Math.random() < 0.38,
+          life: 0,
+          maxLife: 34 + Math.floor(Math.random() * 26),
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.22 + Math.random() * 0.2
+        });
+      }
+    }
+
+    function drawSparkle(x, y, r, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+      ctx.shadowColor = "rgba(255, 255, 255, 0.85)";
+      ctx.shadowBlur = 5;
+
+      const long = r * 2.3;
+      const thin = r * 0.38;
+      ctx.beginPath();
+      ctx.moveTo(0, -long);
+      ctx.quadraticCurveTo(0, 0, long, 0);
+      ctx.quadraticCurveTo(0, 0, 0, long);
+      ctx.quadraticCurveTo(0, 0, -long, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -long);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, thin, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    document.addEventListener("mousemove", e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      // Align exact hotspot with the heart-tipped pointer apex (6px, 6px)
+      heartEl.style.transform = `translate3d(${mouseX - 6}px, ${mouseY - 6}px, 0)`;
+      if (!heartEl.classList.contains("visible")) {
+        heartEl.classList.add("visible");
+      }
+
+      if (lastSpawnX === null) {
+        lastSpawnX = mouseX;
+        lastSpawnY = mouseY;
+        spawnGlitter(mouseX, mouseY, 2);
+        return;
+      }
+
+      const dx = mouseX - lastSpawnX;
+      const dy = mouseY - lastSpawnY;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist >= 7) {
+        const count = Math.min(3, Math.max(1, Math.floor(dist / 14)));
+        spawnGlitter(mouseX, mouseY, count);
+        lastSpawnX = mouseX;
+        lastSpawnY = mouseY;
+      }
+    }, { passive: true });
+
+    document.addEventListener("mouseleave", () => {
+      heartEl.classList.remove("visible");
+      lastSpawnX = null;
+      lastSpawnY = null;
+    });
+
+    document.addEventListener("mouseover", e => {
+      const interactive = e.target.closest("a, button, input, .audio-track, .media-zoom, .lightbox");
+      heartEl.classList.toggle("is-hover", Boolean(interactive));
+    }, { passive: true });
+
+    document.addEventListener("mousedown", () => {
+      heartEl.classList.add("is-down");
+      if (mouseX > 0 && mouseY > 0) spawnGlitter(mouseX, mouseY, 5);
+    }, { passive: true });
+
+    document.addEventListener("mouseup", () => {
+      heartEl.classList.remove("is-down");
+    }, { passive: true });
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life += 1;
+        if (p.life >= p.maxLife) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        p.vx *= 0.96;
+        p.vy = p.vy * 0.96 + 0.012;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        const progress = p.life / p.maxLife;
+        const fade = Math.sin(Math.min(1, progress * 3) * (Math.PI / 2)) * (1 - progress);
+        const twinkle = 0.55 + 0.45 * Math.sin(p.phase + p.life * p.twinkleSpeed);
+        const alpha = Math.max(0, Math.min(1, fade * twinkle * 0.92));
+
+        if (p.isSparkle) {
+          drawSparkle(p.x, p.y, p.size, alpha);
+        } else {
+          ctx.save();
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+          ctx.shadowColor = "rgba(255, 255, 255, 0.75)";
+          ctx.shadowBlur = 4;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * (1 - progress * 0.35), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+  })();
+</script>
+</body>
+</html>
