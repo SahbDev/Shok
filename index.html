@@ -29,6 +29,10 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
+  body.gate-locked{
+    overflow:hidden;
+    height:100vh;
+  }
   a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(138,180,248,.35);text-underline-offset:3px}
   a:hover{text-decoration-color:currentColor}
 
@@ -79,7 +83,7 @@
     overflow:visible;
   }
 
-  /* Non-fixed floating heart with 3-second fade cycle */
+  /* Non-fixed floating heart with 9-second fade cycle */
   .floating-heart{
     position:fixed;
     top:0;
@@ -101,7 +105,7 @@
     height:100%;
     display:grid;
     place-items:center;
-    animation:heartFadeCycle 3s ease-in-out infinite;
+    animation:heartFadeCycle 9s ease-in-out infinite;
     filter:drop-shadow(0 1px 4px rgba(0,0,0,.65)) drop-shadow(0 0 6px rgba(255,255,255,.45));
   }
   .floating-heart.is-hover .floating-heart-anim svg{
@@ -119,15 +123,15 @@
       transform:translate(0px, 0px) rotate(-14deg) scale(1);
     }
     25%{
-      opacity:0.45;
+      opacity:0.42;
       transform:translate(1px, -1.8px) rotate(-9deg) scale(0.94);
     }
     50%{
-      opacity:0.05;
+      opacity:0.04;
       transform:translate(0px, -3px) rotate(-18deg) scale(0.86);
     }
     75%{
-      opacity:0.55;
+      opacity:0.48;
       transform:translate(-1px, -1.5px) rotate(-11deg) scale(0.95);
     }
     100%{
@@ -141,6 +145,110 @@
     .floating-heart{
       display:none !important;
     }
+  }
+
+  /* Minimalist Entrance Overlay ("Open Look Book" Audio Gate) */
+  .entry-gate{
+    position:fixed;
+    inset:0;
+    z-index:9000;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255,255,255,.04) 0%, transparent 55%),
+      rgba(20,20,20,.96);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    text-align:center;
+    opacity:1;
+    visibility:visible;
+    transition:opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1), visibility .65s;
+  }
+  .entry-gate::before{
+    content:"";
+    position:fixed;
+    inset:18px;
+    border:1px solid rgba(255,255,255,.06);
+    pointer-events:none;
+  }
+  .entry-gate.is-open{
+    opacity:0;
+    visibility:hidden;
+    transform:scale(1.015);
+    pointer-events:none;
+  }
+  .entry-box{
+    max-width:460px;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .entry-mark{
+    width:28px;
+    height:28px;
+    border:1.5px solid rgba(255,255,255,.75);
+    display:grid;
+    place-items:center;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:-.08em;
+    color:#f5f5f5;
+    margin-bottom:18px;
+  }
+  .entry-eyebrow{
+    font-size:10.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 10px;
+  }
+  .entry-title{
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-size:clamp(26px,4.2vw,36px);
+    line-height:1.2;
+    font-weight:700;
+    color:#ffffff;
+    margin:0 0 26px;
+  }
+  .entry-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:12px 28px;
+    background:#222222;
+    color:#ffffff;
+    border:1px solid rgba(255,255,255,.24);
+    border-radius:6px;
+    font:500 13.5px/1 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    box-shadow:0 10px 28px rgba(0,0,0,.45);
+    transition:background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .entry-btn:hover{
+    background:#2b2b2b;
+    border-color:rgba(255,255,255,.55);
+    transform:translateY(-1px);
+    box-shadow:0 14px 34px rgba(0,0,0,.55);
+  }
+  .entry-btn:active{
+    transform:translateY(0);
+  }
+  .entry-btn svg{
+    width:11px;
+    height:11px;
+    fill:currentColor;
+    opacity:.9;
+  }
+  .entry-hint{
+    margin-top:14px;
+    font-size:11px;
+    letter-spacing:.06em;
+    color:#7d7c79;
   }
 
   /* Top Header */
@@ -620,67 +728,18 @@
     padding:10px 14px;
   }
 
-  /* Clean & Modern Social Links */
-  .social-wrap{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:12px;
-    margin:20px auto 0;
+  /* Ultra-Clean Inline Social Link */
+  .clean-social-link{
+    color:#ffffff;
+    font-weight:500;
+    text-decoration:underline;
+    text-decoration-color:rgba(255,255,255,.35);
+    text-underline-offset:4px;
+    transition:opacity .18s ease,text-decoration-color .18s ease;
   }
-  .social-pill{
-    display:inline-flex;
-    align-items:center;
-    gap:14px;
-    padding:12px 22px;
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:999px;
-    text-decoration:none;
-    color:var(--text);
-    transition:background .2s ease,border-color .2s ease,transform .2s ease;
-  }
-  .social-pill:hover{
-    background:var(--surface-hover);
-    border-color:#525252;
-    transform:translateY(-2px);
-  }
-  .social-badge{
-    width:32px;
-    height:32px;
-    border-radius:50%;
-    background:#141414;
-    border:1px solid #333;
-    display:grid;
-    place-items:center;
-    font-size:13px;
-    font-weight:700;
-    color:#f5f5f5;
-  }
-  .social-info{
-    text-align:left;
-    line-height:1.25;
-  }
-  .social-info strong{
-    display:block;
-    font-size:14px;
-    font-weight:600;
-    color:#f5f5f5;
-  }
-  .social-info span{
-    display:block;
-    font-size:12px;
-    color:var(--muted);
-  }
-  .social-arrow{
-    font-size:14px;
-    color:var(--muted);
-    margin-left:4px;
-    transition:transform .2s ease,color .2s ease;
-  }
-  .social-pill:hover .social-arrow{
-    color:#fff;
-    transform:translate(2px,-2px);
+  .clean-social-link:hover{
+    opacity:.85;
+    text-decoration-color:#ffffff;
   }
 
   footer{
@@ -767,7 +826,21 @@
   }
 </style>
 </head>
-<body>
+<body class="gate-locked">
+
+<!-- Minimalist Entrance Curtain (Unlocks audio playback on click) -->
+<div class="entry-gate" id="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+  <div class="entry-box">
+    <div class="entry-mark">S</div>
+    <div class="entry-eyebrow">SHOK / SHAPE &amp; LOOK BOOK</div>
+    <h2 class="entry-title" id="entry-title"><span class="title-star">✦</span> Shok - Berry Look Book <span class="title-star">✦</span></h2>
+    <button class="entry-btn" id="open-lookbook-btn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <span>Open Look Book</span>
+    </button>
+    <div class="entry-hint">With background music</div>
+  </div>
+</div>
 
 <!-- Custom Mouse Pointer + Floating Fading Heart + Glitter Layer -->
 <canvas class="glitter-canvas" id="glitter-canvas" aria-hidden="true"></canvas>
@@ -896,7 +969,7 @@
 
   <section id="video" class="block">
     <h2>01. Video Showcase</h2>
-    <p class="muted">Watch the in-world motion and facial proportion showcase below.</p>
+    <p class="muted">Watch the in-world Video preview (Turn Full HD on)</p>
     <div class="media-card">
       <div class="video-embed">
         <iframe
@@ -919,17 +992,7 @@
 
   <section id="social-links" class="block">
     <h2>02. Social Links</h2>
-    <p class="muted">Explore all official links, store updates, and releases in one place.</p>
-    <div class="social-wrap">
-      <a class="social-pill" href="https://linktr.ee/shop.mmc" target="_blank" rel="noopener">
-        <span class="social-badge">✳</span>
-        <span class="social-info">
-          <strong>Linktree</strong>
-          <span>@shop.mmc</span>
-        </span>
-        <span class="social-arrow">↗</span>
-      </a>
-    </div>
+    <p class="muted">Follow us on social media. <a class="clean-social-link" href="https://linktr.ee/shop.mmc" target="_blank" rel="noopener">Click here ↗</a></p>
   </section>
 </main>
 
@@ -988,7 +1051,7 @@
     if (tip) tip.hidden = false;
   }
 
-  // Frameless Minimalist Audio Controller (YouTube IFrame API)
+  // Frameless Minimalist Audio Controller + "Open Look Book" Entry Gate
   const BG_VIDEO_ID = "yP7f9Of3E_I";
   const DEFAULT_DURATION = 213; // 3:33
   let bgPlayer = null;
@@ -996,8 +1059,11 @@
   let playerReady = false;
   let isPlayingState = false;
   let isMutedState = false;
-  let awaitingUnmuteClick = false;
+  let hasStartedPlayback = false;
+  let autoplayRequestedByGate = false;
 
+  const entryGate = document.getElementById("entry-gate");
+  const openLookbookBtn = document.getElementById("open-lookbook-btn");
   const audioToggle = document.getElementById("audio-toggle");
   const muteToggle = document.getElementById("mute-toggle");
   const moreToggle = document.getElementById("more-toggle");
@@ -1027,33 +1093,44 @@
 
   function updateProgressUI() {
     if (!playerReady || !bgPlayer || typeof bgPlayer.getCurrentTime !== "function") return;
-    const current = bgPlayer.getCurrentTime() || 0;
     const duration = bgPlayer.getDuration() || DEFAULT_DURATION;
-    const pct = duration > 0 ? Math.min(100, Math.max(0, (current / duration) * 100)) : 0;
+    if (!hasStartedPlayback || !isPlayingState) {
+      const current = hasStartedPlayback ? (bgPlayer.getCurrentTime() || 0) : 0;
+      const pct = duration > 0 ? Math.min(100, Math.max(0, (current / duration) * 100)) : 0;
+      timeEl.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
+      fillEl.style.width = `${pct}%`;
+      trackEl.setAttribute("aria-valuenow", String(Math.round(pct)));
+      return;
+    }
 
+    const current = bgPlayer.getCurrentTime() || 0;
+    const pct = duration > 0 ? Math.min(100, Math.max(0, (current / duration) * 100)) : 0;
     timeEl.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
     fillEl.style.width = `${pct}%`;
     trackEl.setAttribute("aria-valuenow", String(Math.round(pct)));
   }
 
-  function unlockAudioOnFirstInteraction(e) {
-    if (!awaitingUnmuteClick || !playerReady || !bgPlayer) return;
-    // Let the player's own controls handle direct clicks on the audio bar
-    if (e && e.target && e.target.closest("#audio-bar")) return;
-
-    awaitingUnmuteClick = false;
+  function startMusicPlayback() {
     const targetVol = Number(volSlider.value) || 65;
-    isMutedState = false;
+    hasStartedPlayback = true;
     isPlayingState = true;
+    isMutedState = false;
     renderButtons();
 
-    bgPlayer.unMute();
-    bgPlayer.setVolume(targetVol);
-    bgPlayer.playVideo();
+    if (playerReady && bgPlayer) {
+      bgPlayer.unMute();
+      bgPlayer.setVolume(targetVol);
+      bgPlayer.playVideo();
+    } else {
+      autoplayRequestedByGate = true;
+    }
   }
 
-  ["pointerdown", "keydown", "touchstart"].forEach(evt => {
-    document.addEventListener(evt, unlockAudioOnFirstInteraction, { passive: true });
+  // Clicking "Open Look Book" acts as the user gesture that unlocks & starts the music
+  openLookbookBtn.addEventListener("click", () => {
+    entryGate.classList.add("is-open");
+    document.body.classList.remove("gate-locked");
+    startMusicPlayback();
   });
 
   window.onYouTubeIframeAPIReady = function () {
@@ -1063,7 +1140,7 @@
       width: "1",
       videoId: BG_VIDEO_ID,
       playerVars: {
-        autoplay: 1,
+        autoplay: 0,
         controls: 0,
         disablekb: 1,
         fs: 0,
@@ -1078,24 +1155,26 @@
           playerReady = true;
           const targetVol = Number(volSlider.value) || 65;
           e.target.setVolume(targetVol);
-          e.target.playVideo();
-          setInterval(updateProgressUI, 250);
 
-          setTimeout(() => {
-            if (e.target.getPlayerState() !== YT.PlayerState.PLAYING) {
-              awaitingUnmuteClick = true;
-              isMutedState = true;
-              e.target.mute();
-              e.target.playVideo();
-            } else {
-              isPlayingState = true;
-              isMutedState = e.target.isMuted();
-            }
+          if (autoplayRequestedByGate) {
+            autoplayRequestedByGate = false;
+            hasStartedPlayback = true;
+            isPlayingState = true;
+            isMutedState = false;
             renderButtons();
-          }, 450);
+            e.target.unMute();
+            e.target.playVideo();
+          } else {
+            e.target.cueVideoById(BG_VIDEO_ID, 0);
+            renderButtons();
+          }
+
+          updateProgressUI();
+          setInterval(updateProgressUI, 250);
         },
         onStateChange: function (e) {
           if (e.data === YT.PlayerState.PLAYING) {
+            hasStartedPlayback = true;
             isPlayingState = true;
             isMutedState = e.target.isMuted();
             renderButtons();
@@ -1129,7 +1208,6 @@
 
   audioToggle.addEventListener("click", e => {
     e.stopPropagation();
-    awaitingUnmuteClick = false;
     if (!playerReady || !bgPlayer) return;
 
     if (isPlayingState) {
@@ -1138,6 +1216,7 @@
       bgPlayer.pauseVideo();
     } else {
       const targetVol = Number(volSlider.value) || 65;
+      hasStartedPlayback = true;
       isPlayingState = true;
       if (targetVol > 0) {
         isMutedState = false;
@@ -1151,7 +1230,6 @@
 
   muteToggle.addEventListener("click", e => {
     e.stopPropagation();
-    awaitingUnmuteClick = false;
     if (!playerReady || !bgPlayer) return;
 
     if (isMutedState) {
@@ -1161,11 +1239,6 @@
       renderButtons();
       bgPlayer.unMute();
       bgPlayer.setVolume(targetVol);
-      if (!isPlayingState) {
-        isPlayingState = true;
-        renderButtons();
-        bgPlayer.playVideo();
-      }
     } else {
       isMutedState = true;
       renderButtons();
@@ -1179,6 +1252,7 @@
     const rect = trackEl.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
     const duration = bgPlayer.getDuration() || DEFAULT_DURATION;
+    hasStartedPlayback = true;
     bgPlayer.seekTo(ratio * duration, true);
     updateProgressUI();
   });
@@ -1190,7 +1264,6 @@
 
   volSlider.addEventListener("input", e => {
     e.stopPropagation();
-    awaitingUnmuteClick = false;
     if (!playerReady || !bgPlayer) return;
     const val = Number(volSlider.value);
     if (val === 0) {
@@ -1377,7 +1450,6 @@
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
-      // Gentle spring follow so the heart feels detached & weightless near the tip
       if (hasMoved) {
         const targetX = mouseX - 10;
         const targetY = mouseY - 11;
