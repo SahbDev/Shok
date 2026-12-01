@@ -19,6 +19,7 @@
     --cover-image:none; /* Optional: url('https://i.gyazo.com/YOUR_ID.png') */
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{scroll-behavior:smooth}
   body{
     margin:0;
@@ -31,7 +32,7 @@
   a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(138,180,248,.35);text-underline-offset:3px}
   a:hover{text-decoration-color:currentColor}
 
-  /* Custom Pointer + Heart Tip Cursor & Glitter Canvas (Desktop / Fine Pointer) */
+  /* Custom Pointer + Floating Fading Heart & Glitter Canvas (Desktop / Fine Pointer) */
   @media (pointer:fine){
     html, body, a, button, input, iframe, [role="button"], .media-zoom, .lightbox, .audio-track{
       cursor:none !important;
@@ -45,12 +46,46 @@
     pointer-events:none;
     z-index:9998;
   }
-  .heart-cursor{
+  .pointer-cursor{
     position:fixed;
     top:0;
     left:0;
-    width:28px;
-    height:28px;
+    width:24px;
+    height:24px;
+    pointer-events:none;
+    z-index:10000;
+    opacity:0;
+    transform:translate3d(-100px,-100px,0);
+    transition:opacity .2s ease;
+    will-change:transform;
+  }
+  .pointer-cursor.visible{
+    opacity:1;
+  }
+  .pointer-cursor-inner{
+    width:100%;
+    height:100%;
+    transform-origin:4px 4px;
+    transition:transform .16s cubic-bezier(.22,1,.36,1);
+    filter:drop-shadow(0 1px 3px rgba(0,0,0,.65));
+  }
+  .pointer-cursor.is-down .pointer-cursor-inner{
+    transform:scale(0.9);
+  }
+  .pointer-cursor svg{
+    width:24px;
+    height:24px;
+    display:block;
+    overflow:visible;
+  }
+
+  /* Non-fixed floating heart with 3-second fade cycle */
+  .floating-heart{
+    position:fixed;
+    top:0;
+    left:0;
+    width:14px;
+    height:14px;
     pointer-events:none;
     z-index:9999;
     opacity:0;
@@ -58,35 +93,52 @@
     transition:opacity .2s ease;
     will-change:transform;
   }
-  .heart-cursor.visible{
+  .floating-heart.visible{
     opacity:1;
   }
-  .heart-cursor-inner{
+  .floating-heart-anim{
     width:100%;
     height:100%;
-    transform-origin:6px 6px;
-    transition:transform .16s cubic-bezier(.22,1,.36,1);
-    filter:drop-shadow(0 1px 3px rgba(0,0,0,.65)) drop-shadow(0 0 6px rgba(255,255,255,.28));
+    display:grid;
+    place-items:center;
+    animation:heartFadeCycle 3s ease-in-out infinite;
+    filter:drop-shadow(0 1px 4px rgba(0,0,0,.65)) drop-shadow(0 0 6px rgba(255,255,255,.45));
   }
-  .heart-cursor.is-down .heart-cursor-inner{
-    transform:scale(0.91);
+  .floating-heart.is-hover .floating-heart-anim svg{
+    transform:scale(1.22);
   }
-  .cursor-tip-heart{
-    transform-origin:5.6px 5.4px;
-    transition:transform .18s cubic-bezier(.22,1,.36,1);
-  }
-  .heart-cursor.is-hover .cursor-tip-heart{
-    transform:scale(1.26);
-  }
-  .heart-cursor svg{
-    width:28px;
-    height:28px;
+  .floating-heart-anim svg{
+    width:12px;
+    height:12px;
     display:block;
-    overflow:visible;
+    transition:transform .18s ease;
+  }
+  @keyframes heartFadeCycle{
+    0%{
+      opacity:1;
+      transform:translate(0px, 0px) rotate(-14deg) scale(1);
+    }
+    25%{
+      opacity:0.45;
+      transform:translate(1px, -1.8px) rotate(-9deg) scale(0.94);
+    }
+    50%{
+      opacity:0.05;
+      transform:translate(0px, -3px) rotate(-18deg) scale(0.86);
+    }
+    75%{
+      opacity:0.55;
+      transform:translate(-1px, -1.5px) rotate(-11deg) scale(0.95);
+    }
+    100%{
+      opacity:1;
+      transform:translate(0px, 0px) rotate(-14deg) scale(1);
+    }
   }
   @media (pointer:coarse){
     .glitter-canvas,
-    .heart-cursor{
+    .pointer-cursor,
+    .floating-heart{
       display:none !important;
     }
   }
@@ -208,42 +260,48 @@
     margin:0 auto 30px;
   }
 
-  /* Frameless Minimalist Top Audio Bar (No box / border / background) */
+  /* Single-Line Frameless Minimalist Top Audio Bar */
   .audio-bar{
-    width:min(330px,100%);
+    width:min(340px,100%);
+    height:28px;
     margin:18px auto 12px;
     padding:0;
     background:transparent;
     border:none;
     box-shadow:none;
     display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
     align-items:center;
     justify-content:center;
-    gap:11px;
+    gap:10px;
     position:relative;
     user-select:none;
+    white-space:nowrap;
   }
   .audio-ctrl{
+    width:22px;
+    height:22px;
     background:transparent;
     border:none;
-    padding:3px;
+    padding:0;
     margin:0;
     color:#ffffff;
-    display:grid;
-    place-items:center;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
     flex-shrink:0;
     opacity:.92;
     transition:opacity .15s ease,transform .15s ease;
   }
   .audio-ctrl:hover{
     opacity:1;
-    transform:scale(1.06);
+    transform:scale(1.08);
   }
   .audio-ctrl svg{
     width:14px;
     height:14px;
     fill:currentColor;
-    display:block;
   }
   .audio-time{
     font-size:11.5px;
@@ -253,6 +311,7 @@
     font-variant-numeric:tabular-nums;
     white-space:nowrap;
     flex-shrink:0;
+    line-height:1;
   }
   .audio-track{
     flex:1;
@@ -260,13 +319,12 @@
     background:rgba(255,255,255,.22);
     border-radius:999px;
     position:relative;
-    min-width:80px;
+    min-width:85px;
   }
-  /* Expanded invisible click target for effortless scrubbing */
   .audio-track::before{
     content:"";
     position:absolute;
-    inset:-9px 0;
+    inset:-10px 0;
   }
   .audio-fill{
     height:100%;
@@ -290,12 +348,13 @@
   .audio-vol-pop{
     position:absolute;
     right:0;
-    top:calc(100% + 6px);
+    top:calc(100% + 4px);
     display:none;
     align-items:center;
     gap:8px;
     padding:4px 0;
     background:transparent;
+    z-index:10;
   }
   .audio-vol-pop.open{
     display:flex;
@@ -704,35 +763,38 @@
     .outfit-card{grid-template-columns:1fr}
     .top-right{display:none}
     .cover-caption{right:18px}
-    .audio-bar{width:min(290px,100%);gap:9px}
+    .audio-bar{width:min(290px,100%);gap:8px}
   }
 </style>
 </head>
 <body>
 
-<!-- Custom Mouse Pointer + Heart Tip & Delicate White Glitter Layer -->
+<!-- Custom Mouse Pointer + Floating Fading Heart + Glitter Layer -->
 <canvas class="glitter-canvas" id="glitter-canvas" aria-hidden="true"></canvas>
-<div class="heart-cursor" id="heart-cursor" aria-hidden="true">
-  <div class="heart-cursor-inner">
-    <svg viewBox="0 0 28 28">
-      <!-- Sleek White Mouse Pointer Arrow -->
+
+<div class="pointer-cursor" id="pointer-cursor" aria-hidden="true">
+  <div class="pointer-cursor-inner">
+    <svg viewBox="0 0 24 24">
       <path
         fill="#ffffff"
-        stroke="rgba(0,0,0,0.32)"
+        stroke="rgba(0,0,0,0.34)"
         stroke-width="1"
         stroke-linejoin="round"
-        d="M7.2 7.2 L7.2 21.6 L11.0 18.1 L13.5 23.4 L15.6 22.4 L13.1 17.1 L18.0 17.1 Z"
+        d="M4.2 3.6 L4.2 18.2 L8.1 14.6 L10.6 19.9 L12.7 18.9 L10.2 13.6 L15.2 13.6 Z"
       />
-      <!-- Delicate Mini White Heart at the Pointer Tip -->
-      <g class="cursor-tip-heart">
-        <path
-          fill="#ffffff"
-          stroke="rgba(0,0,0,0.28)"
-          stroke-width="0.7"
-          transform="rotate(-14 5.6 5.4)"
-          d="M5.6 8.3 C5.45 8.3 5.3 8.24 5.2 8.15 C3.15 6.35 1.9 5.2 1.9 3.65 C1.9 2.48 2.82 1.6 3.98 1.6 C4.66 1.6 5.25 1.92 5.6 2.42 C5.95 1.92 6.54 1.6 7.22 1.6 C8.38 1.6 9.3 2.48 9.3 3.65 C9.3 5.2 8.05 6.35 6.0 8.15 C5.9 8.24 5.75 8.3 5.6 8.3 Z"
-        />
-      </g>
+    </svg>
+  </div>
+</div>
+
+<div class="floating-heart" id="floating-heart" aria-hidden="true">
+  <div class="floating-heart-anim">
+    <svg viewBox="0 0 24 24">
+      <path
+        fill="#ffffff"
+        stroke="rgba(0,0,0,0.28)"
+        stroke-width="1"
+        d="M12 20.6C11.7 20.6 11.4 20.5 11.2 20.3C6.1 15.8 3 12.9 3 8.9C3 5.9 5.3 3.6 8.2 3.6C9.9 3.6 11.3 4.4 12 5.6C12.7 4.4 14.1 3.6 15.8 3.6C18.7 3.6 21 5.9 21 8.9C21 12.9 17.9 15.8 12.8 20.3C12.6 20.5 12.3 20.6 12 20.6Z"
+      />
     </svg>
   </div>
 </div>
@@ -762,7 +824,7 @@
   </div>
 
   <div class="profile-head">
-    <!-- Frameless Minimalist Audio Player -->
+    <!-- Single-Line Frameless Minimalist Audio Player -->
     <div class="audio-bar" id="audio-bar" role="region" aria-label="Background music player">
       <button class="audio-ctrl" id="audio-toggle" type="button" aria-label="Play or pause" title="Play / Pause">
         <svg id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -928,11 +990,13 @@
 
   // Frameless Minimalist Audio Controller (YouTube IFrame API)
   const BG_VIDEO_ID = "yP7f9Of3E_I";
-  const DEFAULT_DURATION = 213; // 3:33 fallback before metadata loads
+  const DEFAULT_DURATION = 213; // 3:33
   let bgPlayer = null;
   let showcasePlayer = null;
+  let playerReady = false;
+  let isPlayingState = false;
+  let isMutedState = false;
   let awaitingUnmuteClick = false;
-  let progressTimer = null;
 
   const audioToggle = document.getElementById("audio-toggle");
   const muteToggle = document.getElementById("mute-toggle");
@@ -954,8 +1018,15 @@
     return `${m}:${s < 10 ? "0" : ""}${s}`;
   }
 
+  function renderButtons() {
+    iconPlay.hidden = isPlayingState;
+    iconPause.hidden = !isPlayingState;
+    iconVol.hidden = isMutedState;
+    iconMuted.hidden = !isMutedState;
+  }
+
   function updateProgressUI() {
-    if (!bgPlayer || typeof bgPlayer.getCurrentTime !== "function") return;
+    if (!playerReady || !bgPlayer || typeof bgPlayer.getCurrentTime !== "function") return;
     const current = bgPlayer.getCurrentTime() || 0;
     const duration = bgPlayer.getDuration() || DEFAULT_DURATION;
     const pct = duration > 0 ? Math.min(100, Math.max(0, (current / duration) * 100)) : 0;
@@ -965,34 +1036,29 @@
     trackEl.setAttribute("aria-valuenow", String(Math.round(pct)));
   }
 
-  function syncPlayerUI() {
-    if (!bgPlayer || typeof bgPlayer.getPlayerState !== "function") return;
-    const playing = bgPlayer.getPlayerState() === 1;
-    const muted = bgPlayer.isMuted();
+  function unlockAudioOnFirstInteraction(e) {
+    if (!awaitingUnmuteClick || !playerReady || !bgPlayer) return;
+    // Let the player's own controls handle direct clicks on the audio bar
+    if (e && e.target && e.target.closest("#audio-bar")) return;
 
-    iconPlay.hidden = playing;
-    iconPause.hidden = !playing;
-    iconVol.hidden = muted;
-    iconMuted.hidden = !muted;
-    updateProgressUI();
-  }
-
-  function unlockAudioOnFirstInteraction() {
-    if (!awaitingUnmuteClick || !bgPlayer) return;
     awaitingUnmuteClick = false;
     const targetVol = Number(volSlider.value) || 65;
+    isMutedState = false;
+    isPlayingState = true;
+    renderButtons();
+
     bgPlayer.unMute();
     bgPlayer.setVolume(targetVol);
     bgPlayer.playVideo();
-    syncPlayerUI();
   }
 
   ["pointerdown", "keydown", "touchstart"].forEach(evt => {
-    document.addEventListener(evt, unlockAudioOnFirstInteraction, { once: true, passive: true });
+    document.addEventListener(evt, unlockAudioOnFirstInteraction, { passive: true });
   });
 
   window.onYouTubeIframeAPIReady = function () {
     bgPlayer = new YT.Player("yt-bg-player", {
+      host: "https://www.youtube.com",
       height: "1",
       width: "1",
       videoId: BG_VIDEO_ID,
@@ -1004,30 +1070,42 @@
         loop: 1,
         playlist: BG_VIDEO_ID,
         modestbranding: 1,
-        playsinline: 1
+        playsinline: 1,
+        origin: window.location.origin === "null" ? undefined : window.location.origin
       },
       events: {
         onReady: function (e) {
+          playerReady = true;
           const targetVol = Number(volSlider.value) || 65;
           e.target.setVolume(targetVol);
           e.target.playVideo();
-          progressTimer = setInterval(updateProgressUI, 250);
+          setInterval(updateProgressUI, 250);
 
           setTimeout(() => {
             if (e.target.getPlayerState() !== YT.PlayerState.PLAYING) {
               awaitingUnmuteClick = true;
+              isMutedState = true;
               e.target.mute();
               e.target.playVideo();
+            } else {
+              isPlayingState = true;
+              isMutedState = e.target.isMuted();
             }
-            syncPlayerUI();
-          }, 400);
+            renderButtons();
+          }, 450);
         },
         onStateChange: function (e) {
-          if (e.data === YT.PlayerState.ENDED) {
+          if (e.data === YT.PlayerState.PLAYING) {
+            isPlayingState = true;
+            isMutedState = e.target.isMuted();
+            renderButtons();
+          } else if (e.data === YT.PlayerState.PAUSED) {
+            isPlayingState = false;
+            renderButtons();
+          } else if (e.data === YT.PlayerState.ENDED) {
             e.target.seekTo(0, true);
             e.target.playVideo();
           }
-          syncPlayerUI();
         }
       }
     });
@@ -1038,9 +1116,10 @@
       showcasePlayer = new YT.Player("showcase-video", {
         events: {
           onStateChange: function (e) {
-            if (e.data === YT.PlayerState.PLAYING && bgPlayer && typeof bgPlayer.pauseVideo === "function") {
+            if (e.data === YT.PlayerState.PLAYING && playerReady && bgPlayer) {
+              isPlayingState = false;
+              renderButtons();
               bgPlayer.pauseVideo();
-              syncPlayerUI();
             }
           }
         }
@@ -1050,37 +1129,53 @@
 
   audioToggle.addEventListener("click", e => {
     e.stopPropagation();
-    if (!bgPlayer || typeof bgPlayer.getPlayerState !== "function") return;
-    if (bgPlayer.getPlayerState() === 1) {
+    awaitingUnmuteClick = false;
+    if (!playerReady || !bgPlayer) return;
+
+    if (isPlayingState) {
+      isPlayingState = false;
+      renderButtons();
       bgPlayer.pauseVideo();
     } else {
-      awaitingUnmuteClick = false;
       const targetVol = Number(volSlider.value) || 65;
-      bgPlayer.unMute();
-      bgPlayer.setVolume(targetVol);
+      isPlayingState = true;
+      if (targetVol > 0) {
+        isMutedState = false;
+        bgPlayer.unMute();
+        bgPlayer.setVolume(targetVol);
+      }
+      renderButtons();
       bgPlayer.playVideo();
     }
-    setTimeout(syncPlayerUI, 80);
   });
 
   muteToggle.addEventListener("click", e => {
     e.stopPropagation();
-    if (!bgPlayer || typeof bgPlayer.isMuted !== "function") return;
     awaitingUnmuteClick = false;
-    if (bgPlayer.isMuted()) {
-      const targetVol = Number(volSlider.value) || 65;
+    if (!playerReady || !bgPlayer) return;
+
+    if (isMutedState) {
+      const targetVol = Number(volSlider.value) > 0 ? Number(volSlider.value) : 65;
+      volSlider.value = String(targetVol);
+      isMutedState = false;
+      renderButtons();
       bgPlayer.unMute();
       bgPlayer.setVolume(targetVol);
-      if (bgPlayer.getPlayerState() !== 1) bgPlayer.playVideo();
+      if (!isPlayingState) {
+        isPlayingState = true;
+        renderButtons();
+        bgPlayer.playVideo();
+      }
     } else {
+      isMutedState = true;
+      renderButtons();
       bgPlayer.mute();
     }
-    setTimeout(syncPlayerUI, 80);
   });
 
   trackEl.addEventListener("click", e => {
     e.stopPropagation();
-    if (!bgPlayer || typeof bgPlayer.seekTo !== "function") return;
+    if (!playerReady || !bgPlayer || typeof bgPlayer.seekTo !== "function") return;
     const rect = trackEl.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
     const duration = bgPlayer.getDuration() || DEFAULT_DURATION;
@@ -1095,16 +1190,19 @@
 
   volSlider.addEventListener("input", e => {
     e.stopPropagation();
-    if (!bgPlayer || typeof bgPlayer.setVolume !== "function") return;
-    const val = Number(volSlider.value);
     awaitingUnmuteClick = false;
+    if (!playerReady || !bgPlayer) return;
+    const val = Number(volSlider.value);
     if (val === 0) {
+      isMutedState = true;
+      renderButtons();
       bgPlayer.mute();
     } else {
+      isMutedState = false;
+      renderButtons();
       bgPlayer.unMute();
       bgPlayer.setVolume(val);
     }
-    syncPlayerUI();
   });
 
   document.addEventListener("click", e => {
@@ -1145,13 +1243,14 @@
     railLinks.forEach((a, idx) => a.classList.toggle("active", idx === current));
   }, { passive: true });
 
-  // Delicate White Pointer + Heart Tip Cursor & Glitter Particles
+  // Delicate White Pointer + Floating Fading Heart + Glitter Particles
   (function initHeartGlitterCursor() {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (!window.matchMedia("(pointer:fine)").matches) return;
 
     const canvas = document.getElementById("glitter-canvas");
     const ctx = canvas.getContext("2d");
-    const heartEl = document.getElementById("heart-cursor");
+    const pointerEl = document.getElementById("pointer-cursor");
+    const heartEl = document.getElementById("floating-heart");
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -1169,6 +1268,9 @@
 
     let mouseX = -100;
     let mouseY = -100;
+    let heartX = -100;
+    let heartY = -100;
+    let hasMoved = false;
     let lastSpawnX = null;
     let lastSpawnY = null;
     const particles = [];
@@ -1221,9 +1323,13 @@
     document.addEventListener("mousemove", e => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      // Align exact hotspot with the heart-tipped pointer apex (6px, 6px)
-      heartEl.style.transform = `translate3d(${mouseX - 6}px, ${mouseY - 6}px, 0)`;
-      if (!heartEl.classList.contains("visible")) {
+      pointerEl.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
+
+      if (!hasMoved) {
+        hasMoved = true;
+        heartX = mouseX - 9;
+        heartY = mouseY - 10;
+        pointerEl.classList.add("visible");
         heartEl.classList.add("visible");
       }
 
@@ -1247,7 +1353,9 @@
     }, { passive: true });
 
     document.addEventListener("mouseleave", () => {
+      pointerEl.classList.remove("visible");
       heartEl.classList.remove("visible");
+      hasMoved = false;
       lastSpawnX = null;
       lastSpawnY = null;
     });
@@ -1258,16 +1366,25 @@
     }, { passive: true });
 
     document.addEventListener("mousedown", () => {
-      heartEl.classList.add("is-down");
+      pointerEl.classList.add("is-down");
       if (mouseX > 0 && mouseY > 0) spawnGlitter(mouseX, mouseY, 5);
     }, { passive: true });
 
     document.addEventListener("mouseup", () => {
-      heartEl.classList.remove("is-down");
+      pointerEl.classList.remove("is-down");
     }, { passive: true });
 
     function animate() {
       ctx.clearRect(0, 0, width, height);
+
+      // Gentle spring follow so the heart feels detached & weightless near the tip
+      if (hasMoved) {
+        const targetX = mouseX - 10;
+        const targetY = mouseY - 11;
+        heartX += (targetX - heartX) * 0.22;
+        heartY += (targetY - heartY) * 0.22;
+        heartEl.style.transform = `translate3d(${heartX.toFixed(2)}px, ${heartY.toFixed(2)}px, 0)`;
+      }
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
