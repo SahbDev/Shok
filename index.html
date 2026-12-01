@@ -60,7 +60,6 @@
     z-index:10000;
     opacity:0;
     transform:translate3d(-100px,-100px,0);
-    transition:opacity .2s ease;
     will-change:transform;
   }
   .pointer-cursor.visible{
@@ -70,8 +69,7 @@
     width:100%;
     height:100%;
     transform-origin:4px 4px;
-    transition:transform .16s cubic-bezier(.22,1,.36,1);
-    filter:drop-shadow(0 1px 3px rgba(0,0,0,.65));
+    transition:transform .12s ease-out;
   }
   .pointer-cursor.is-down .pointer-cursor-inner{
     transform:scale(0.9);
@@ -94,7 +92,6 @@
     z-index:9999;
     opacity:0;
     transform:translate3d(-100px,-100px,0);
-    transition:opacity .2s ease;
     will-change:transform;
   }
   .floating-heart.visible{
@@ -106,37 +103,37 @@
     display:grid;
     place-items:center;
     animation:heartFadeCycle 9s ease-in-out infinite;
-    filter:drop-shadow(0 1px 4px rgba(0,0,0,.65)) drop-shadow(0 0 6px rgba(255,255,255,.45));
+    will-change:transform,opacity;
   }
   .floating-heart.is-hover .floating-heart-anim svg{
-    transform:scale(1.22);
+    transform:scale(1.2);
   }
   .floating-heart-anim svg{
     width:12px;
     height:12px;
     display:block;
-    transition:transform .18s ease;
+    transition:transform .15s ease-out;
   }
   @keyframes heartFadeCycle{
     0%{
       opacity:1;
-      transform:translate(0px, 0px) rotate(-14deg) scale(1);
+      transform:translate3d(0px, 0px, 0) rotate(-14deg) scale(1);
     }
     25%{
       opacity:0.42;
-      transform:translate(1px, -1.8px) rotate(-9deg) scale(0.94);
+      transform:translate3d(1px, -1.8px, 0) rotate(-9deg) scale(0.94);
     }
     50%{
       opacity:0.04;
-      transform:translate(0px, -3px) rotate(-18deg) scale(0.86);
+      transform:translate3d(0px, -3px, 0) rotate(-18deg) scale(0.86);
     }
     75%{
       opacity:0.48;
-      transform:translate(-1px, -1.5px) rotate(-11deg) scale(0.95);
+      transform:translate3d(-1px, -1.5px, 0) rotate(-11deg) scale(0.95);
     }
     100%{
       opacity:1;
-      transform:translate(0px, 0px) rotate(-14deg) scale(1);
+      transform:translate3d(0px, 0px, 0) rotate(-14deg) scale(1);
     }
   }
   @media (pointer:coarse){
@@ -147,24 +144,20 @@
     }
   }
 
-  /* Minimalist Entrance Overlay ("Open Look Book" Audio Gate) */
+  /* Lightweight Entrance Curtain ("Open Look Book" Audio Gate — Zero Heavy Blur) */
   .entry-gate{
     position:fixed;
     inset:0;
     z-index:9000;
-    background:
-      radial-gradient(circle at 50% 42%, rgba(255,255,255,.04) 0%, transparent 55%),
-      rgba(20,20,20,.96);
-    backdrop-filter:blur(18px);
-    -webkit-backdrop-filter:blur(18px);
+    background:radial-gradient(circle at 50% 42%, #232323 0%, #161616 72%);
     display:flex;
     align-items:center;
     justify-content:center;
     padding:24px;
     text-align:center;
     opacity:1;
-    visibility:visible;
-    transition:opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1), visibility .65s;
+    transition:opacity .45s ease-out;
+    will-change:opacity;
   }
   .entry-gate::before{
     content:"";
@@ -175,8 +168,6 @@
   }
   .entry-gate.is-open{
     opacity:0;
-    visibility:hidden;
-    transform:scale(1.015);
     pointer-events:none;
   }
   .entry-box{
@@ -226,14 +217,13 @@
     font:500 13.5px/1 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
     letter-spacing:.08em;
     text-transform:uppercase;
-    box-shadow:0 10px 28px rgba(0,0,0,.45);
-    transition:background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    box-shadow:0 8px 22px rgba(0,0,0,.4);
+    transition:background .18s ease, border-color .18s ease, transform .18s ease;
   }
   .entry-btn:hover{
     background:#2b2b2b;
     border-color:rgba(255,255,255,.55);
     transform:translateY(-1px);
-    box-shadow:0 14px 34px rgba(0,0,0,.55);
   }
   .entry-btn:active{
     transform:translateY(0);
@@ -259,8 +249,7 @@
     align-items:center;
     position:sticky;
     top:0;
-    background:rgba(25,25,25,.92);
-    backdrop-filter:blur(12px);
+    background:rgba(25,25,25,.97);
     z-index:20;
   }
   .top-inner{
@@ -672,8 +661,7 @@
     position:absolute;
     right:12px;
     bottom:12px;
-    background:rgba(15,15,15,.78);
-    backdrop-filter:blur(6px);
+    background:rgba(15,15,15,.85);
     border:1px solid rgba(255,255,255,.12);
     color:#dcdcdc;
     font-size:11px;
@@ -791,7 +779,7 @@
   .lightbox{
     position:fixed;
     inset:0;
-    background:rgba(10,10,10,.92);
+    background:rgba(10,10,10,.94);
     display:none;
     align-items:center;
     justify-content:center;
@@ -828,7 +816,7 @@
 </head>
 <body class="gate-locked">
 
-<!-- Minimalist Entrance Curtain (Unlocks audio playback on click) -->
+<!-- Lightweight Entrance Curtain (Unlocks audio playback on click) -->
 <div class="entry-gate" id="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-title">
   <div class="entry-box">
     <div class="entry-mark">S</div>
@@ -850,8 +838,8 @@
     <svg viewBox="0 0 24 24">
       <path
         fill="#ffffff"
-        stroke="rgba(0,0,0,0.34)"
-        stroke-width="1"
+        stroke="rgba(0,0,0,0.45)"
+        stroke-width="1.15"
         stroke-linejoin="round"
         d="M4.2 3.6 L4.2 18.2 L8.1 14.6 L10.6 19.9 L12.7 18.9 L10.2 13.6 L15.2 13.6 Z"
       />
@@ -864,8 +852,8 @@
     <svg viewBox="0 0 24 24">
       <path
         fill="#ffffff"
-        stroke="rgba(0,0,0,0.28)"
-        stroke-width="1"
+        stroke="rgba(0,0,0,0.38)"
+        stroke-width="1.1"
         d="M12 20.6C11.7 20.6 11.4 20.5 11.2 20.3C6.1 15.8 3 12.9 3 8.9C3 5.9 5.3 3.6 8.2 3.6C9.9 3.6 11.3 4.4 12 5.6C12.7 4.4 14.1 3.6 15.8 3.6C18.7 3.6 21 5.9 21 8.9C21 12.9 17.9 15.8 12.8 20.3C12.6 20.5 12.3 20.6 12 20.6Z"
       />
     </svg>
@@ -1131,6 +1119,9 @@
     entryGate.classList.add("is-open");
     document.body.classList.remove("gate-locked");
     startMusicPlayback();
+    setTimeout(() => {
+      entryGate.hidden = true;
+    }, 480);
   });
 
   window.onYouTubeIframeAPIReady = function () {
@@ -1316,7 +1307,7 @@
     railLinks.forEach((a, idx) => a.classList.toggle("active", idx === current));
   }, { passive: true });
 
-  // Delicate White Pointer + Floating Fading Heart + Glitter Particles
+  // Ultra-Lightweight Pointer + Floating Fading Heart + Glitter Particles (Zero shadowBlur)
   (function initHeartGlitterCursor() {
     if (!window.matchMedia("(pointer:fine)").matches) return;
 
@@ -1346,38 +1337,51 @@
     let hasMoved = false;
     let lastSpawnX = null;
     let lastSpawnY = null;
+    let rafRunning = false;
     const particles = [];
-    const MAX_PARTICLES = 90;
+    const MAX_PARTICLES = 64;
+
+    function ensureLoop() {
+      if (!rafRunning) {
+        rafRunning = true;
+        requestAnimationFrame(animate);
+      }
+    }
 
     function spawnGlitter(x, y, count) {
       for (let i = 0; i < count; i++) {
         if (particles.length >= MAX_PARTICLES) particles.shift();
         const angle = Math.random() * Math.PI * 2;
-        const speed = 0.25 + Math.random() * 0.9;
+        const speed = 0.25 + Math.random() * 0.85;
         particles.push({
           x: x + (Math.random() - 0.5) * 6,
           y: y + (Math.random() - 0.5) * 6,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed + 0.15,
-          size: 0.8 + Math.random() * 1.4,
-          isSparkle: Math.random() < 0.38,
+          vy: Math.sin(angle) * speed + 0.14,
+          size: 0.8 + Math.random() * 1.35,
+          isSparkle: Math.random() < 0.36,
           life: 0,
-          maxLife: 34 + Math.floor(Math.random() * 26),
+          maxLife: 32 + Math.floor(Math.random() * 22),
           phase: Math.random() * Math.PI * 2,
           twinkleSpeed: 0.22 + Math.random() * 0.2
         });
       }
+      ensureLoop();
     }
 
     function drawSparkle(x, y, r, alpha) {
       ctx.save();
       ctx.translate(x, y);
-      ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-      ctx.shadowColor = "rgba(255, 255, 255, 0.85)";
-      ctx.shadowBlur = 5;
 
-      const long = r * 2.3;
-      const thin = r * 0.38;
+      // Fast soft halo without expensive shadowBlur
+      ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.22).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 2.1, 0, 6.2832);
+      ctx.fill();
+
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+      const long = r * 2.2;
+      const thin = r * 0.36;
       ctx.beginPath();
       ctx.moveTo(0, -long);
       ctx.quadraticCurveTo(0, 0, long, 0);
@@ -1388,7 +1392,7 @@
       ctx.fill();
 
       ctx.beginPath();
-      ctx.arc(0, 0, thin, 0, Math.PI * 2);
+      ctx.arc(0, 0, thin, 0, 6.2832);
       ctx.fill();
       ctx.restore();
     }
@@ -1400,11 +1404,14 @@
 
       if (!hasMoved) {
         hasMoved = true;
-        heartX = mouseX - 9;
-        heartY = mouseY - 10;
+        heartX = mouseX - 10;
+        heartY = mouseY - 11;
+        heartEl.style.transform = `translate3d(${heartX}px, ${heartY}px, 0)`;
         pointerEl.classList.add("visible");
         heartEl.classList.add("visible");
       }
+
+      ensureLoop();
 
       if (lastSpawnX === null) {
         lastSpawnX = mouseX;
@@ -1415,10 +1422,10 @@
 
       const dx = mouseX - lastSpawnX;
       const dy = mouseY - lastSpawnY;
-      const dist = Math.hypot(dx, dy);
+      const distSq = dx * dx + dy * dy;
 
-      if (dist >= 7) {
-        const count = Math.min(3, Math.max(1, Math.floor(dist / 14)));
+      if (distSq >= 64) {
+        const count = distSq > 400 ? 2 : 1;
         spawnGlitter(mouseX, mouseY, count);
         lastSpawnX = mouseX;
         lastSpawnY = mouseY;
@@ -1440,7 +1447,7 @@
 
     document.addEventListener("mousedown", () => {
       pointerEl.classList.add("is-down");
-      if (mouseX > 0 && mouseY > 0) spawnGlitter(mouseX, mouseY, 5);
+      if (mouseX > 0 && mouseY > 0) spawnGlitter(mouseX, mouseY, 4);
     }, { passive: true });
 
     document.addEventListener("mouseup", () => {
@@ -1448,52 +1455,65 @@
     }, { passive: true });
 
     function animate() {
-      ctx.clearRect(0, 0, width, height);
+      let heartSettled = true;
 
       if (hasMoved) {
         const targetX = mouseX - 10;
         const targetY = mouseY - 11;
-        heartX += (targetX - heartX) * 0.22;
-        heartY += (targetY - heartY) * 0.22;
-        heartEl.style.transform = `translate3d(${heartX.toFixed(2)}px, ${heartY.toFixed(2)}px, 0)`;
-      }
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.life += 1;
-        if (p.life >= p.maxLife) {
-          particles.splice(i, 1);
-          continue;
-        }
-
-        p.vx *= 0.96;
-        p.vy = p.vy * 0.96 + 0.012;
-        p.x += p.vx;
-        p.y += p.vy;
-
-        const progress = p.life / p.maxLife;
-        const fade = Math.sin(Math.min(1, progress * 3) * (Math.PI / 2)) * (1 - progress);
-        const twinkle = 0.55 + 0.45 * Math.sin(p.phase + p.life * p.twinkleSpeed);
-        const alpha = Math.max(0, Math.min(1, fade * twinkle * 0.92));
-
-        if (p.isSparkle) {
-          drawSparkle(p.x, p.y, p.size, alpha);
-        } else {
-          ctx.save();
-          ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-          ctx.shadowColor = "rgba(255, 255, 255, 0.75)";
-          ctx.shadowBlur = 4;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * (1 - progress * 0.35), 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+        const dx = targetX - heartX;
+        const dy = targetY - heartY;
+        if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15) {
+          heartX += dx * 0.38;
+          heartY += dy * 0.38;
+          heartEl.style.transform = `translate3d(${heartX.toFixed(1)}px, ${heartY.toFixed(1)}px, 0)`;
+          heartSettled = false;
+        } else if (heartX !== targetX || heartY !== targetY) {
+          heartX = targetX;
+          heartY = targetY;
+          heartEl.style.transform = `translate3d(${heartX}px, ${heartY}px, 0)`;
         }
       }
 
-      requestAnimationFrame(animate);
+      if (particles.length > 0) {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life += 1;
+          if (p.life >= p.maxLife) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          p.vx *= 0.96;
+          p.vy = p.vy * 0.96 + 0.012;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          const progress = p.life / p.maxLife;
+          const fade = Math.sin(Math.min(1, progress * 3) * 1.5708) * (1 - progress);
+          const twinkle = 0.55 + 0.45 * Math.sin(p.phase + p.life * p.twinkleSpeed);
+          const alpha = Math.max(0, Math.min(1, fade * twinkle * 0.9));
+
+          if (p.isSparkle) {
+            drawSparkle(p.x, p.y, p.size, alpha);
+          } else {
+            ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * (1 - progress * 0.35), 0, 6.2832);
+            ctx.fill();
+          }
+        }
+      } else {
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      if (particles.length > 0 || !heartSettled) {
+        requestAnimationFrame(animate);
+      } else {
+        rafRunning = false;
+      }
     }
-
-    requestAnimationFrame(animate);
   })();
 </script>
 </body>
