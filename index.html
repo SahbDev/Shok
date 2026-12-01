@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#191919">
 <title>Shok - Berry Look Book | SHOK</title>
 <meta name="description" content="Shok - Berry Look Book — SHOK (Second Life).">
+<script>
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  window.scrollTo(0, 0);
+</script>
 <style>
   :root{
     --bg:#191919;
@@ -35,6 +41,22 @@
   }
   a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(138,180,248,.35);text-underline-offset:3px}
   a:hover{text-decoration-color:currentColor}
+
+  /* Smooth Page Reveal Fade after clicking "Open Look Book" */
+  .page-shell{
+    opacity:0;
+    transform:translateY(12px);
+    transition:opacity 1.05s cubic-bezier(.22,1,.36,1) .14s, transform 1.05s cubic-bezier(.22,1,.36,1) .14s;
+    will-change:opacity,transform;
+  }
+  body.is-revealed .page-shell{
+    opacity:1;
+    transform:translateY(0);
+  }
+  body.is-settled .page-shell{
+    transform:none;
+    will-change:auto;
+  }
 
   /* Custom Pointer + Floating Fading Heart & Glitter Canvas (Desktop / Fine Pointer) */
   @media (pointer:fine){
@@ -144,7 +166,7 @@
     }
   }
 
-  /* Lightweight Entrance Curtain ("Open Look Book" Audio Gate — Zero Heavy Blur) */
+  /* Lightweight Entrance Curtain ("Open Look Book" Audio Gate) */
   .entry-gate{
     position:fixed;
     inset:0;
@@ -156,7 +178,7 @@
     padding:24px;
     text-align:center;
     opacity:1;
-    transition:opacity .45s ease-out;
+    transition:opacity .85s cubic-bezier(.22,1,.36,1);
     will-change:opacity;
   }
   .entry-gate::before{
@@ -171,11 +193,16 @@
     pointer-events:none;
   }
   .entry-box{
-    max-width:460px;
+    max-width:min(720px, 100%);
     width:100%;
     display:flex;
     flex-direction:column;
     align-items:center;
+    transition:opacity .55s ease-out, transform .65s cubic-bezier(.22,1,.36,1);
+  }
+  .entry-gate.is-open .entry-box{
+    opacity:0;
+    transform:translateY(-10px);
   }
   .entry-mark{
     width:28px;
@@ -198,10 +225,11 @@
   }
   .entry-title{
     font-family:Georgia,"Times New Roman",Times,serif;
-    font-size:clamp(26px,4.2vw,36px);
+    font-size:clamp(18px,4.3vw,36px);
     line-height:1.2;
     font-weight:700;
     color:#ffffff;
+    white-space:nowrap;
     margin:0 0 26px;
   }
   .entry-btn{
@@ -233,12 +261,6 @@
     height:11px;
     fill:currentColor;
     opacity:.9;
-  }
-  .entry-hint{
-    margin-top:14px;
-    font-size:11px;
-    letter-spacing:.06em;
-    color:#7d7c79;
   }
 
   /* Top Header */
@@ -400,6 +422,16 @@
     height:14px;
     fill:currentColor;
   }
+
+  /* Explicit Play / Pause & Mute / Unmute Icon State Switching */
+  .audio-ctrl .icon-pause{display:none}
+  .audio-ctrl.is-playing .icon-play{display:none}
+  .audio-ctrl.is-playing .icon-pause{display:block}
+
+  .audio-ctrl .icon-muted{display:none}
+  .audio-ctrl.is-muted .icon-vol{display:none}
+  .audio-ctrl.is-muted .icon-muted{display:block}
+
   .audio-time{
     font-size:11.5px;
     font-weight:450;
@@ -500,12 +532,13 @@
   }
   h1{
     font-family:Georgia,"Times New Roman",Times,serif;
-    font-size:clamp(28px,4.5vw,42px);
+    font-size:clamp(20px,4.5vw,42px);
     line-height:1.18;
     letter-spacing:-.015em;
     font-weight:700;
     margin:0 auto 12px;
     color:#ffffff;
+    white-space:nowrap;
     text-align:center;
   }
   .title-star{
@@ -760,6 +793,11 @@
     flex-direction:column;
     gap:9px;
     z-index:15;
+    opacity:0;
+    transition:opacity .85s ease .35s;
+  }
+  body.is-revealed .notion-rail{
+    opacity:1;
   }
   .notion-rail a{
     width:14px;
@@ -826,7 +864,6 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       <span>Open Look Book</span>
     </button>
-    <div class="entry-hint">With background music</div>
   </div>
 </div>
 
@@ -860,17 +897,6 @@
   </div>
 </div>
 
-<header class="topbar">
-  <div class="top-inner">
-    <div class="brand"><span class="brand-mark">S</span><span>SHOK</span><span class="crumb">/ Product pages</span></div>
-    <div class="top-right">SHOK · SECOND LIFE</div>
-  </div>
-</header>
-
-<div class="cover" role="img" aria-label="SHOK presentation cover">
-  <div class="cover-caption">SHOK — Shape design / Look Book</div>
-</div>
-
 <nav class="notion-rail" aria-label="Quick navigation">
   <a href="#top" class="active" title="Top"></a>
   <a href="#outfit-concepts" title="Style Concepts"></a>
@@ -878,118 +904,131 @@
   <a href="#social-links" title="Social Links"></a>
 </nav>
 
-<main id="top">
-  <!-- Fixed Top Brand Logo -->
-  <div class="avatar-frame">
-    <img data-gyazo="https://gyazo.com/943ebf5d51370928bb3c7f6ef0ab7118" alt="SHOK Brand Logo">
+<div class="page-shell" id="page-shell">
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-mark">S</span><span>SHOK</span><span class="crumb">/ Product pages</span></div>
+      <div class="top-right">SHOK · SECOND LIFE</div>
+    </div>
+  </header>
+
+  <div class="cover" role="img" aria-label="SHOK presentation cover">
+    <div class="cover-caption">SHOK — Shape design / Look Book</div>
   </div>
 
-  <div class="profile-head">
-    <!-- Single-Line Frameless Minimalist Audio Player -->
-    <div class="audio-bar" id="audio-bar" role="region" aria-label="Background music player">
-      <button class="audio-ctrl" id="audio-toggle" type="button" aria-label="Play or pause" title="Play / Pause">
-        <svg id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        <svg id="icon-pause" viewBox="0 0 24 24" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-      </button>
-
-      <span class="audio-time" id="audio-time">0:00 / 3:33</span>
-
-      <div class="audio-track" id="audio-track" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-        <div class="audio-fill" id="audio-fill"></div>
-      </div>
-
-      <button class="audio-ctrl" id="mute-toggle" type="button" aria-label="Mute or unmute" title="Mute / Unmute">
-        <svg id="icon-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
-        <svg id="icon-muted" viewBox="0 0 24 24" hidden><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
-      </button>
-
-      <button class="audio-ctrl" id="more-toggle" type="button" aria-label="Volume options" title="Volume">
-        <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
-      </button>
-
-      <div class="audio-vol-pop" id="audio-vol-pop">
-        <input type="range" id="audio-vol-slider" min="0" max="100" value="65" aria-label="Volume">
-      </div>
+  <main id="top">
+    <!-- Fixed Top Brand Logo -->
+    <div class="avatar-frame">
+      <img data-gyazo="https://gyazo.com/943ebf5d51370928bb3c7f6ef0ab7118" alt="SHOK Brand Logo">
     </div>
 
-    <div class="eyebrow">SHOK / SHAPE &amp; LOOK BOOK</div>
-    <h1><span class="title-star">✦</span> Shok - Berry Look Book <span class="title-star">✦</span></h1>
-    <p class="subtitle">Below, you’ll find a few outfit options and style concepts you can explore to help refine your new look &lt;3</p>
-  </div>
+    <div class="profile-head">
+      <!-- Single-Line Frameless Minimalist Audio Player -->
+      <div class="audio-bar" id="audio-bar" role="region" aria-label="Background music player">
+        <button class="audio-ctrl" id="audio-toggle" type="button" aria-label="Play" title="Play / Pause">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
 
-  <!-- Photo 1: Original Vendor Showcase -->
-  <div class="media-card media-zoom">
-    <img class="optical-center" data-gyazo="https://gyazo.com/59adcb87c5282c30dddd652395df13ba" alt="Shok - Berry Look Book Original Vendor">
-    <span class="zoom-badge">Click to enlarge</span>
-  </div>
-  <div class="caption">
-    <span class="caption-title">Shok - Berry Look Book — Original Vendor</span>
-  </div>
+        <span class="audio-time" id="audio-time">0:00 / 3:33</span>
 
-  <!-- Photo 2: Secondary Gyazo Showcase -->
-  <div class="media-card media-zoom">
-    <img data-gyazo="https://gyazo.com/9d301d04e7698b3b4616fc8d3f26e3a7" alt="Shok - Berry Look Book In-World Preview">
-    <span class="zoom-badge">Click to enlarge</span>
-  </div>
-  <div class="caption">
-    <span class="caption-title">Shok - Berry Look Book — In-World Preview</span>
-    <span class="caption-meta">Captured in Aurora Viewer &middot; Unedited &middot; WindLight by @NAME</span>
-  </div>
+        <div class="audio-track" id="audio-track" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <div class="audio-fill" id="audio-fill"></div>
+        </div>
 
-  <hr class="rule">
+        <button class="audio-ctrl" id="mute-toggle" type="button" aria-label="Mute" title="Mute / Unmute">
+          <svg class="icon-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          <svg class="icon-muted" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        </button>
 
-  <!-- Photo Slot + Credits Side-by-Side (Ready to fill in later) -->
-  <div class="outfit-card" id="outfit-concepts">
-    <div class="outfit-photo media-zoom">
-      <!-- To add the photo later, uncomment the img tag below, paste your Gyazo URL inside data-gyazo="", and remove the placeholder div -->
-      <!-- <img data-gyazo="https://gyazo.com/YOUR_GYAZO_ID" alt="Outfit Concept Preview"> -->
-      <div class="outfit-photo-placeholder">
-        <strong>Outfit Photo Slot</strong>
-        <small>Gyazo image link to be added</small>
+        <button class="audio-ctrl" id="more-toggle" type="button" aria-label="Volume options" title="Volume">
+          <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </button>
+
+        <div class="audio-vol-pop" id="audio-vol-pop">
+          <input type="range" id="audio-vol-slider" min="0" max="100" value="65" aria-label="Volume">
+        </div>
       </div>
+
+      <div class="eyebrow">SHOK / SHAPE &amp; LOOK BOOK</div>
+      <h1><span class="title-star">✦</span> Shok - Berry Look Book <span class="title-star">✦</span></h1>
+      <p class="subtitle">Below, you’ll find a few outfit options and style concepts you can explore to help refine your new look &lt;3</p>
     </div>
 
-    <div class="outfit-details">
-      <div class="outfit-item"><span class="label">Product Name:</span> HERE</div>
-      <div class="outfit-item"><span class="label">LM:</span> SLURL HERE</div>
-    </div>
-  </div>
-
-  <section id="video" class="block">
-    <h2>01. Video Showcase</h2>
-    <p class="muted">Watch the in-world Video preview (Turn Full HD on)</p>
-    <div class="media-card">
-      <div class="video-embed">
-        <iframe
-          id="showcase-video"
-          data-youtube="https://youtu.be/l04fKTa6PFI"
-          title="Shok - Berry Look Book Video Showcase"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-    </div>
-    <div class="local-video-tip" id="local-video-tip" hidden>
-      Local preview detected (<code>file://</code>): YouTube blocks embeds opened directly from local folders (Error 153) until hosted online, or if the video is set to Private instead of Unlisted.
-      <a href="https://youtu.be/l04fKTa6PFI" target="_blank" rel="noopener">Open directly on YouTube ↗</a>
+    <!-- Photo 1: Original Vendor Showcase -->
+    <div class="media-card media-zoom">
+      <img class="optical-center" data-gyazo="https://gyazo.com/59adcb87c5282c30dddd652395df13ba" alt="Shok - Berry Look Book Original Vendor">
+      <span class="zoom-badge">Click to enlarge</span>
     </div>
     <div class="caption">
-      <span class="caption-title">Shok - Berry Look Book — In-World Video Demonstration / SHOK</span>
+      <span class="caption-title">Shok - Berry Look Book — Original Vendor</span>
     </div>
-  </section>
 
-  <section id="social-links" class="block">
-    <h2>02. Social Links</h2>
-    <p class="muted">Follow us on social media. <a class="clean-social-link" href="https://linktr.ee/shop.mmc" target="_blank" rel="noopener">Click here ↗</a></p>
-  </section>
-</main>
+    <!-- Photo 2: Secondary Gyazo Showcase -->
+    <div class="media-card media-zoom">
+      <img data-gyazo="https://gyazo.com/9d301d04e7698b3b4616fc8d3f26e3a7" alt="Shok - Berry Look Book In-World Preview">
+      <span class="zoom-badge">Click to enlarge</span>
+    </div>
+    <div class="caption">
+      <span class="caption-title">Shok - Berry Look Book — In-World Preview</span>
+      <span class="caption-meta">Captured in Aurora Viewer &middot; Unedited &middot; WindLight by @NAME</span>
+    </div>
 
-<footer>
-  <div class="foot-inner">
-    <span>SHOK — Product documentation</span>
-    <span>Made for Second Life</span>
-  </div>
-</footer>
+    <hr class="rule">
+
+    <!-- Photo Slot + Credits Side-by-Side (Ready to fill in later) -->
+    <div class="outfit-card" id="outfit-concepts">
+      <div class="outfit-photo media-zoom">
+        <!-- To add the photo later, uncomment the img tag below, paste your Gyazo URL inside data-gyazo="", and remove the placeholder div -->
+        <!-- <img data-gyazo="https://gyazo.com/YOUR_GYAZO_ID" alt="Outfit Concept Preview"> -->
+        <div class="outfit-photo-placeholder">
+          <strong>Outfit Photo Slot</strong>
+          <small>Gyazo image link to be added</small>
+        </div>
+      </div>
+
+      <div class="outfit-details">
+        <div class="outfit-item"><span class="label">Product Name:</span> HERE</div>
+        <div class="outfit-item"><span class="label">LM:</span> SLURL HERE</div>
+      </div>
+    </div>
+
+    <section id="video" class="block">
+      <h2>01. Video Showcase</h2>
+      <p class="muted">Watch the in-world Video preview (Turn Full HD on)</p>
+      <div class="media-card">
+        <div class="video-embed">
+          <iframe
+            id="showcase-video"
+            data-youtube="https://youtu.be/l04fKTa6PFI"
+            title="Shok - Berry Look Book Video Showcase"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <div class="local-video-tip" id="local-video-tip" hidden>
+        Local preview detected (<code>file://</code>): YouTube blocks embeds opened directly from local folders (Error 153) until hosted online, or if the video is set to Private instead of Unlisted.
+        <a href="https://youtu.be/l04fKTa6PFI" target="_blank" rel="noopener">Open directly on YouTube ↗</a>
+      </div>
+      <div class="caption">
+        <span class="caption-title">Shok - Berry Look Book — In-World Video Demonstration / SHOK</span>
+      </div>
+    </section>
+
+    <section id="social-links" class="block">
+      <h2>02. Social Links</h2>
+      <p class="muted">Follow us on social media. <a class="clean-social-link" href="https://linktr.ee/shop.mmc" target="_blank" rel="noopener">Click here ↗</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <span>SHOK — Product documentation</span>
+      <span>Made for Second Life</span>
+    </div>
+  </footer>
+</div>
 
 <!-- Hidden YouTube Background Audio Engine -->
 <div class="yt-bg-frame" aria-hidden="true">
@@ -1001,6 +1040,15 @@
 </div>
 
 <script>
+  // Force top scroll position on load so the page never opens mid-way or at the bottom
+  function forceScrollTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+  forceScrollTop();
+  window.addEventListener("load", forceScrollTop);
+
   // Auto-resolve any https://gyazo.com/<id> link into direct i.gyazo.com image (.png/.jpg/.webp/.gif)
   function applyGyazoSource(imgEl, gyazoUrl) {
     const match = String(gyazoUrl || "").match(/(?:i\.)?gyazo\.com\/([a-f0-9]+)/i);
@@ -1060,10 +1108,6 @@
   const timeEl = document.getElementById("audio-time");
   const trackEl = document.getElementById("audio-track");
   const fillEl = document.getElementById("audio-fill");
-  const iconPlay = document.getElementById("icon-play");
-  const iconPause = document.getElementById("icon-pause");
-  const iconVol = document.getElementById("icon-vol");
-  const iconMuted = document.getElementById("icon-muted");
 
   function formatTime(sec) {
     const total = Math.max(0, Math.floor(sec || 0));
@@ -1073,10 +1117,12 @@
   }
 
   function renderButtons() {
-    iconPlay.hidden = isPlayingState;
-    iconPause.hidden = !isPlayingState;
-    iconVol.hidden = isMutedState;
-    iconMuted.hidden = !isMutedState;
+    // Show Pause icon (||) when playing, Play icon (▶) when paused
+    audioToggle.classList.toggle("is-playing", isPlayingState);
+    audioToggle.setAttribute("aria-label", isPlayingState ? "Pause" : "Play");
+
+    muteToggle.classList.toggle("is-muted", isMutedState);
+    muteToggle.setAttribute("aria-label", isMutedState ? "Unmute" : "Mute");
   }
 
   function updateProgressUI() {
@@ -1114,14 +1160,31 @@
     }
   }
 
-  // Clicking "Open Look Book" acts as the user gesture that unlocks & starts the music
+  // Clicking "Open Look Book" unlocks audio, guarantees top scroll, and smoothly fades in the site
   openLookbookBtn.addEventListener("click", () => {
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    forceScrollTop();
+
     entryGate.classList.add("is-open");
     document.body.classList.remove("gate-locked");
+    forceScrollTop();
+
+    requestAnimationFrame(() => {
+      forceScrollTop();
+      document.body.classList.add("is-revealed");
+    });
+
     startMusicPlayback();
+
     setTimeout(() => {
       entryGate.hidden = true;
-    }, 480);
+    }, 880);
+
+    setTimeout(() => {
+      document.body.classList.add("is-settled");
+    }, 1250);
   });
 
   window.onYouTubeIframeAPIReady = function () {
@@ -1307,7 +1370,7 @@
     railLinks.forEach((a, idx) => a.classList.toggle("active", idx === current));
   }, { passive: true });
 
-  // Ultra-Lightweight Pointer + Floating Fading Heart + Glitter Particles (Zero shadowBlur)
+  // Ultra-Lightweight Pointer + Floating Fading Heart + Glitter Particles
   (function initHeartGlitterCursor() {
     if (!window.matchMedia("(pointer:fine)").matches) return;
 
@@ -1373,7 +1436,6 @@
       ctx.save();
       ctx.translate(x, y);
 
-      // Fast soft halo without expensive shadowBlur
       ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.22).toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(0, 0, r * 2.1, 0, 6.2832);
