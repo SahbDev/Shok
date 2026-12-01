@@ -21,6 +21,7 @@
     --muted:#9b9a97;
     --line:#2e2e2e;
     --link:#8ab4f8;
+    --store-pink:#f3a6c8;
     --page:760px;
     --cover-image:none; /* Optional: url('https://i.gyazo.com/YOUR_ID.png') */
   }
@@ -577,19 +578,19 @@
   }
   .muted{color:var(--muted)}
 
-  /* Outfit / Stylecard Feature Block */
+  /* Outfit / Mini Blog Post Feature Block */
   .outfit-card{
     width:100%;
     display:grid;
-    grid-template-columns:1fr 1fr;
-    align-items:center;
+    grid-template-columns:1fr 1.15fr;
+    align-items:start;
     gap:24px;
     background:var(--surface);
     border:1px solid var(--line);
     border-radius:6px;
     padding:18px;
     margin:24px auto 34px;
-    text-align:center;
+    text-align:left;
   }
   .outfit-photo{
     width:100%;
@@ -633,154 +634,71 @@
     margin-top:5px;
     color:var(--muted);
   }
-  .outfit-details{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    padding:12px 10px;
-    text-align:center;
-  }
-  .outfit-item{
-    width:100%;
-    padding:10px 14px;
-    background:#191919;
-    border:1px solid var(--line);
-    border-radius:5px;
-    font-size:14px;
-    color:#e4e4e4;
-  }
-  .outfit-item span.label{
-    color:var(--muted);
-    font-weight:600;
-    margin-right:6px;
-  }
-  .outfit-item a{
-    word-break:break-all;
-  }
 
-  /* Section 00: Creative Layer Stacking Mini Guide ("Montagem ordem") */
-  .order-card{
-    align-items:stretch;
-    margin-top:18px;
-  }
-  .order-guide{
+  .look-post{
     display:flex;
     flex-direction:column;
-    justify-content:center;
-    gap:14px;
-    padding:4px 2px;
-    text-align:left;
+    padding:2px 4px;
   }
-  .layer-group{
-    background:#181818;
-    border:1px solid var(--line);
-    border-radius:6px;
-    padding:13px 14px;
-    transition:border-color .18s ease;
-  }
-  .layer-group:hover{
-    border-color:#424242;
-  }
-  .layer-group-head{
+  .look-post-header{
     display:flex;
-    align-items:center;
+    align-items:baseline;
     justify-content:space-between;
-    gap:8px;
-    padding-bottom:9px;
-    margin-bottom:10px;
-    border-bottom:1px solid rgba(255,255,255,.06);
+    gap:12px;
+    padding-bottom:10px;
+    margin-bottom:6px;
+    border-bottom:1px solid var(--line);
   }
-  .layer-group-title{
-    font-size:11px;
+  .look-post-title{
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-size:16px;
     font-weight:700;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:#f2f2f2;
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
+    color:#ffffff;
+    letter-spacing:.01em;
   }
-  .layer-group-title .spark{
-    color:var(--muted);
-    font-size:10px;
-  }
-  .layer-group-tag{
-    font-size:10px;
-    letter-spacing:.08em;
+  .look-post-tag{
+    font-size:10.5px;
+    letter-spacing:.12em;
     text-transform:uppercase;
     color:var(--muted);
   }
-  .layer-flow{
-    list-style:none;
-    margin:0;
-    padding:0;
-    display:flex;
-    flex-direction:column;
+  .look-entry{
+    padding:9px 0;
+    border-bottom:1px solid rgba(255,255,255,.05);
   }
-  .layer-step{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding:6px 10px;
-    background:#1f1f1f;
-    border:1px solid #2b2b2b;
-    border-radius:4px;
-    font-size:12.5px;
-    line-height:1.35;
-    color:#e2e2e2;
+  .look-entry:last-child{
+    border-bottom:none;
+    padding-bottom:2px;
   }
-  .layer-step-left{
-    display:flex;
-    align-items:center;
-    gap:9px;
-    min-width:0;
-  }
-  .layer-num{
-    font-size:10px;
-    font-weight:650;
-    font-variant-numeric:tabular-nums;
+  .look-entry-meta{
+    font-size:12px;
     color:var(--muted);
-    min-width:16px;
+    line-height:1.4;
   }
-  .layer-name{
+  .store-pink{
+    color:var(--store-pink);
     font-weight:500;
-    color:#ededed;
   }
-  .layer-badge{
-    font-size:9.5px;
-    letter-spacing:.08em;
-    text-transform:uppercase;
+  .look-entry-product{
+    font-size:13.5px;
+    color:#ececec;
+    line-height:1.45;
+    margin-top:2px;
+  }
+  .look-entry-tp{
+    margin-top:4px;
+    font-size:12px;
+  }
+  .teleport-link{
     color:var(--muted);
-    background:#161616;
-    border:1px solid #2c2c2c;
-    padding:2px 6px;
-    border-radius:3px;
-    flex-shrink:0;
+    text-decoration:none;
+    border-bottom:1px dashed rgba(255,255,255,.22);
+    padding-bottom:1px;
+    transition:color .16s ease, border-color .16s ease;
   }
-  .layer-step.is-top{
-    background:linear-gradient(90deg, #232323 0%, #2a2a2a 100%);
-    border-color:rgba(255,255,255,.26);
-  }
-  .layer-step.is-top .layer-name{
+  .teleport-link:hover{
     color:#ffffff;
-    font-weight:600;
-  }
-  .layer-step.is-top .layer-badge{
-    color:#ffffff;
-    background:rgba(255,255,255,.1);
-    border-color:rgba(255,255,255,.25);
-  }
-  .layer-arrow{
-    display:flex;
-    align-items:center;
-    padding:2px 0 2px 13px;
-    color:#6b6a67;
-    font-size:10px;
-    line-height:1;
-    user-select:none;
+    border-bottom-color:#ffffff;
   }
 
   /* Image & Video Showcase Cards */
@@ -1023,7 +941,6 @@
 <nav class="notion-rail" aria-label="Quick navigation">
   <a href="#top" class="active" title="Top"></a>
   <a href="#outfit-concepts" title="Style Concepts"></a>
-  <a href="#montagem-ordem" title="Montagem Ordem"></a>
   <a href="#video" title="Video Showcase"></a>
   <a href="#social-links" title="Social Links"></a>
 </nav>
@@ -1100,121 +1017,66 @@
 
     <hr class="rule">
 
-    <!-- Photo Slot + Credits Side-by-Side (Ready to fill in later) -->
+    <!-- Look 01 — Mini Blog Post Stylecard -->
     <div class="outfit-card" id="outfit-concepts">
       <div class="outfit-photo media-zoom">
-        <!-- To add the photo later, uncomment the img tag below, paste your Gyazo URL inside data-gyazo="", and remove the placeholder div -->
-        <!-- <img data-gyazo="https://gyazo.com/YOUR_GYAZO_ID" alt="Outfit Concept Preview"> -->
+        <!-- To add Look 01 photo later, uncomment the img tag below, paste your Gyazo URL inside data-gyazo="", and remove the placeholder div -->
+        <!-- <img data-gyazo="https://gyazo.com/YOUR_GYAZO_ID" alt="Look 01 Preview"> -->
         <div class="outfit-photo-placeholder">
           <strong>Outfit Photo Slot</strong>
           <small>Gyazo image link to be added</small>
         </div>
       </div>
 
-      <div class="outfit-details">
-        <div class="outfit-item"><span class="label">Product Name:</span> HERE</div>
-        <div class="outfit-item"><span class="label">LM:</span> SLURL HERE</div>
-      </div>
+      <article class="look-post" aria-label="Look 01 Credits">
+        <div class="look-post-header">
+          <span class="look-post-title">Look 01</span>
+          <span class="look-post-tag">Outfit Notes</span>
+        </div>
+
+        <div class="look-entry">
+          <div class="look-entry-meta">Jacket by <span class="store-pink">CryBunBun</span></div>
+          <div class="look-entry-product">CryBunBun - After Dark - GrungeBrown - Jacket</div>
+          <div class="look-entry-tp"><a class="teleport-link" href="http://maps.secondlife.com/secondlife/CryBunBun/144/129/22" target="_blank" rel="noopener">Teleport here</a></div>
+        </div>
+
+        <div class="look-entry">
+          <div class="look-entry-meta">Top by <span class="store-pink">Bonnie</span></div>
+          <div class="look-entry-product">Bonnie - Emiko Top Shadow Pack</div>
+          <div class="look-entry-tp"><a class="teleport-link" href="http://maps.secondlife.com/secondlife/Moloch/84/182/25" target="_blank" rel="noopener">Teleport here</a></div>
+        </div>
+
+        <div class="look-entry">
+          <div class="look-entry-meta">Headphone by <span class="store-pink">Tetra</span></div>
+          <div class="look-entry-product">TETRA - Sonya Player &amp; Headphones (Pink)</div>
+          <div class="look-entry-tp"><a class="teleport-link" href="http://maps.secondlife.com/secondlife/TETRA%20Store/176/114/39" target="_blank" rel="noopener">Teleport here</a></div>
+        </div>
+
+        <div class="look-entry">
+          <div class="look-entry-meta">Stockings by <span class="store-pink">polarbunny</span></div>
+          <div class="look-entry-product">polarbunny. bunny pantyhose. reborn &amp; legacy. black</div>
+          <div class="look-entry-tp"><a class="teleport-link" href="http://maps.secondlife.com/secondlife/Hashira/97/235/1402" target="_blank" rel="noopener">Teleport here</a></div>
+        </div>
+
+        <div class="look-entry">
+          <div class="look-entry-meta">Skirt by <span class="store-pink">Gaia</span></div>
+          <div class="look-entry-product">Gaia - dua denim mini skirt//grey</div>
+          <div class="look-entry-tp"><a class="teleport-link" href="http://maps.secondlife.com/secondlife/Summer/91/126/23" target="_blank" rel="noopener">Teleport here</a></div>
+        </div>
+
+        <div class="look-entry">
+          <div class="look-entry-meta">Hair Clip by <span class="store-pink">Epitome</span></div>
+          <div class="look-entry-product">Epitome ' On Repeat + HairClips (unpacked)</div>
+          <div class="look-entry-tp"><a class="teleport-link" href="http://maps.secondlife.com/secondlife/Night%20in%20Paradise/133/196/22" target="_blank" rel="noopener">Teleport here</a></div>
+        </div>
+
+        <div class="look-entry">
+          <div class="look-entry-meta">Anim by <span class="store-pink">Lyrium</span></div>
+          <div class="look-entry-product">Lyrium. Jodi Animations Set</div>
+          <div class="look-entry-tp"><a class="teleport-link" href="http://maps.secondlife.com/secondlife/Lunar%20and%20Friends/151/89/19" target="_blank" rel="noopener">Teleport here</a></div>
+        </div>
+      </article>
     </div>
-
-    <!-- Section 00: Montagem Ordem (Creative Layer Stacking Mini Guide) -->
-    <section id="montagem-ordem" class="block">
-      <h2>00. Montagem Ordem</h2>
-      <p class="muted">Siga a ordem de camadas (BOM / Tattoo Layers) de baixo para cima para o acabamento ideal</p>
-
-      <div class="outfit-card order-card">
-        <div class="outfit-photo media-zoom">
-          <!-- Para adicionar a foto demonstrativa depois, descomente a tag img abaixo, cole o link do Gyazo em data-gyazo="" e remova a div placeholder -->
-          <!-- <img data-gyazo="https://gyazo.com/YOUR_GYAZO_ID" alt="Montagem Ordem Preview"> -->
-          <div class="outfit-photo-placeholder">
-            <strong>Layer Order Slot</strong>
-            <small>Gyazo image link to be added</small>
-          </div>
-        </div>
-
-        <div class="order-guide" aria-label="Guia de ordem de montagem de camadas">
-          <!-- Face Layer Stack -->
-          <div class="layer-group">
-            <div class="layer-group-head">
-              <span class="layer-group-title"><span class="spark">✦</span> Face Layers</span>
-              <span class="layer-group-tag">Base → Top</span>
-            </div>
-
-            <ol class="layer-flow">
-              <li class="layer-step">
-                <span class="layer-step-left">
-                  <span class="layer-num">01</span>
-                  <span class="layer-name">Face Skin</span>
-                </span>
-                <span class="layer-badge">Base</span>
-              </li>
-              <li class="layer-arrow" aria-hidden="true">↓</li>
-              <li class="layer-step">
-                <span class="layer-step-left">
-                  <span class="layer-num">02</span>
-                  <span class="layer-name">Skin Overlay</span>
-                </span>
-              </li>
-              <li class="layer-arrow" aria-hidden="true">↓</li>
-              <li class="layer-step">
-                <span class="layer-step-left">
-                  <span class="layer-num">03</span>
-                  <span class="layer-name">Contornos</span>
-                </span>
-              </li>
-              <li class="layer-arrow" aria-hidden="true">↓</li>
-              <li class="layer-step">
-                <span class="layer-step-left">
-                  <span class="layer-num">04</span>
-                  <span class="layer-name">Blush</span>
-                </span>
-              </li>
-              <li class="layer-arrow" aria-hidden="true">↓</li>
-              <li class="layer-step is-top">
-                <span class="layer-step-left">
-                  <span class="layer-num">05</span>
-                  <span class="layer-name">Iluminadores on top</span>
-                </span>
-                <span class="layer-badge">Top</span>
-              </li>
-            </ol>
-          </div>
-
-          <!-- Body Layer Stack -->
-          <div class="layer-group">
-            <div class="layer-group-head">
-              <span class="layer-group-title"><span class="spark">✦</span> Body Layers</span>
-              <span class="layer-group-tag">Base → Top</span>
-            </div>
-
-            <ol class="layer-flow">
-              <li class="layer-step">
-                <span class="layer-step-left">
-                  <span class="layer-num">01</span>
-                  <span class="layer-name">Body Skin</span>
-                </span>
-                <span class="layer-badge">Base</span>
-              </li>
-              <li class="layer-arrow" aria-hidden="true">↓</li>
-              <li class="layer-step">
-                <span class="layer-step-left">
-                  <span class="layer-num">02</span>
-                  <span class="layer-name">Body Overlay</span>
-                </span>
-              </li>
-              <li class="layer-arrow" aria-hidden="true">↓</li>
-              <li class="layer-step is-top">
-                <span class="layer-step-left">
-                  <span class="layer-num">03</span>
-                  <span class="layer-name">Body Blush</span>
-                </span>
-                <span class="layer-badge">Top</span>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section id="video" class="block">
       <h2>01. Video Showcase</h2>
